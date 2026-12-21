@@ -1,0 +1,216 @@
+{
+  "evaluated_at": "2026-12-21T18:38:55.632362+00:00",
+  "model": {
+    "name": "YOLOv5n (ONNX Export)",
+    "file": "models/yolov5n.onnx",
+    "file_size_mb": 7.55,
+    "onnx_layers": 132,
+    "output_tensors": [
+      "output0"
+    ],
+    "input_resolution": "640x640",
+    "runtime_backend": "OpenCV DNN CPU",
+    "confidence_threshold": 0.25,
+    "nms_iou_threshold": 0.45
+  },
+  "dataset": {
+    "name": "Bangladesh Traffic & Violation Dataset (BD-Traffic-YOLO)",
+    "path": "dataset/traffic_bd",
+    "yaml_path": "dataset/traffic_bd/data.yaml",
+    "classes": [
+      "car",
+      "motorcycle",
+      "bus",
+      "truck",
+      "person"
+    ],
+    "train_images": 23,
+    "val_images": 11,
+    "total_images": 34,
+    "train_annotations": 150,
+    "val_annotations": 59,
+    "total_annotations": 209,
+    "source_videos_count": 8
+  },
+  "evaluation": {
+    "val_frames_evaluated": 11,
+    "val_frames_with_detections": 10,
+    "detection_coverage_pct": 90.9,
+    "mean_confidence": 0.5417,
+    "avg_inference_ms": 127.15,
+    "estimated_fps": 7.9,
+    "class_distribution": {
+      "person": 69,
+      "motorcycle": 22,
+      "truck": 6,
+      "car": 102,
+      "bus": 10
+    }
+  },
+  "val_samples": [
+    {
+      "id": "VAL-01",
+      "source_video": "user_recorded_bike_triple_no_helmet.mp4",
+      "frame_index": 278,
+      "image_url": "/dataset/traffic_bd/images/val/bd_003_user_recorded_bike_triple_no_f278.jpg",
+      "pred_url": "/dataset/traffic_bd/val_predictions/bd_003_user_recorded_bike_triple_no_f278.jpg",
+      "label_file": "dataset/traffic_bd/labels/val/bd_003_user_recorded_bike_triple_no_f278.txt",
+      "detections_count": 10,
+      "classes": [
+        "motorcycle",
+        "person",
+        "truck"
+      ],
+      "avg_conf": 0.5696,
+      "inference_ms": 127.6
+    },
+    {
+      "id": "VAL-02",
+      "source_video": "user_recorded_bike_no_helmet.mp4",
+      "frame_index": 46,
+      "image_url": "/dataset/traffic_bd/images/val/bd_006_user_recorded_bike_no_helmet_f46.jpg",
+      "pred_url": "/dataset/traffic_bd/val_predictions/bd_006_user_recorded_bike_no_helmet_f46.jpg",
+      "label_file": "dataset/traffic_bd/labels/val/bd_006_user_recorded_bike_no_helmet_f46.txt",
+      "detections_count": 6,
+      "classes": [
+        "bus",
+        "car",
+        "motorcycle",
+        "person"
+      ],
+      "avg_conf": 0.4978,
+      "inference_ms": 125.92
+    },
+    {
+      "id": "VAL-03",
+      "source_video": "user_recorded_bike_no_helmet.mp4",
+      "frame_index": 266,
+      "image_url": "/dataset/traffic_bd/images/val/bd_009_user_recorded_bike_no_helmet_f266.jpg",
+      "pred_url": "/dataset/traffic_bd/val_predictions/bd_009_user_recorded_bike_no_helmet_f266.jpg",
+      "label_file": "dataset/traffic_bd/labels/val/bd_009_user_recorded_bike_no_helmet_f266.txt",
+      "detections_count": 4,
+      "classes": [
+        "bus",
+        "motorcycle",
+        "person"
+      ],
+      "avg_conf": 0.5794,
+      "inference_ms": 134.03
+    },
+    {
+      "id": "VAL-04",
+      "source_video": "real_car_tracking_highway.mp4",
+      "frame_index": 156,
+      "image_url": "/dataset/traffic_bd/images/val/bd_012_real_car_tracking_highway_f156.jpg",
+      "pred_url": "/dataset/traffic_bd/val_predictions/bd_012_real_car_tracking_highway_f156.jpg",
+      "label_file": "dataset/traffic_bd/labels/val/bd_012_real_car_tracking_highway_f156.txt",
+      "detections_count": 14,
+      "classes": [
+        "car",
+        "person"
+      ],
+      "avg_conf": 0.5369,
+      "inference_ms": 128.08
+    },
+    {
+      "id": "VAL-05",
+      "source_video": "real_traffic_signal_violation.mp4",
+      "frame_index": 45,
+      "image_url": "/dataset/traffic_bd/images/val/bd_015_real_traffic_signal_violatio_f45.jpg",
+      "pred_url": "/dataset/traffic_bd/val_predictions/bd_015_real_traffic_signal_violatio_f45.jpg",
+      "label_file": "dataset/traffic_bd/labels/val/bd_015_real_traffic_signal_violatio_f45.txt",
+      "detections_count": 2,
+      "classes": [
+        "car"
+      ],
+      "avg_conf": 0.7229,
+      "inference_ms": 121.61
+    },
+    {
+      "id": "VAL-06",
+      "source_video": "real_traffic_signal_violation.mp4",
+      "frame_index": 362,
+      "image_url": "/dataset/traffic_bd/images/val/bd_018_real_traffic_signal_violatio_f362.jpg",
+      "pred_url": "/dataset/traffic_bd/val_predictions/bd_018_real_traffic_signal_violatio_f362.jpg",
+      "label_file": "dataset/traffic_bd/labels/val/bd_018_real_traffic_signal_violatio_f362.txt",
+      "detections_count": 1,
+      "classes": [
+        "car"
+      ],
+      "avg_conf": 0.871,
+      "inference_ms": 124.57
+    },
+    {
+      "id": "VAL-07",
+      "source_video": "real_motorcycle_triple_riding.mp4",
+      "frame_index": 77,
+      "image_url": "/dataset/traffic_bd/images/val/bd_021_real_motorcycle_triple_ridin_f77.jpg",
+      "pred_url": "/dataset/traffic_bd/val_predictions/bd_021_real_motorcycle_triple_ridin_f77.jpg",
+      "label_file": "dataset/traffic_bd/labels/val/bd_021_real_motorcycle_triple_ridin_f77.txt",
+      "detections_count": 9,
+      "classes": [
+        "bus",
+        "motorcycle",
+        "person"
+      ],
+      "avg_conf": 0.5016,
+      "inference_ms": 123.45
+    },
+    {
+      "id": "VAL-08",
+      "source_video": "real_urban_multilane_traffic.mp4",
+      "frame_index": 134,
+      "image_url": "/dataset/traffic_bd/images/val/bd_024_real_urban_multilane_traffic_f134.jpg",
+      "pred_url": "/dataset/traffic_bd/val_predictions/bd_024_real_urban_multilane_traffic_f134.jpg",
+      "label_file": "dataset/traffic_bd/labels/val/bd_024_real_urban_multilane_traffic_f134.txt",
+      "detections_count": 3,
+      "classes": [
+        "car"
+      ],
+      "avg_conf": 0.6384,
+      "inference_ms": 132.58
+    },
+    {
+      "id": "VAL-09",
+      "source_video": "real_person_bike_car.mp4",
+      "frame_index": 97,
+      "image_url": "/dataset/traffic_bd/images/val/bd_027_real_person_bike_car_f97.jpg",
+      "pred_url": "/dataset/traffic_bd/val_predictions/bd_027_real_person_bike_car_f97.jpg",
+      "label_file": "dataset/traffic_bd/labels/val/bd_027_real_person_bike_car_f97.txt",
+      "detections_count": 0,
+      "classes": [],
+      "avg_conf": 0.0,
+      "inference_ms": 125.71
+    },
+    {
+      "id": "VAL-10",
+      "source_video": "real_person_bike_car.mp4",
+      "frame_index": 549,
+      "image_url": "/dataset/traffic_bd/images/val/bd_030_real_person_bike_car_f549.jpg",
+      "pred_url": "/dataset/traffic_bd/val_predictions/bd_030_real_person_bike_car_f549.jpg",
+      "label_file": "dataset/traffic_bd/labels/val/bd_030_real_person_bike_car_f549.txt",
+      "detections_count": 3,
+      "classes": [
+        "car",
+        "person"
+      ],
+      "avg_conf": 0.365,
+      "inference_ms": 122.06
+    },
+    {
+      "id": "VAL-11",
+      "source_video": "raw_real_car_speeding_toyota_ga319957.mp4",
+      "frame_index": 73,
+      "image_url": "/dataset/traffic_bd/images/val/bd_033_raw_real_car_speeding_toyota_f73.jpg",
+      "pred_url": "/dataset/traffic_bd/val_predictions/bd_033_raw_real_car_speeding_toyota_f73.jpg",
+      "label_file": "dataset/traffic_bd/labels/val/bd_033_raw_real_car_speeding_toyota_f73.txt",
+      "detections_count": 7,
+      "classes": [
+        "car",
+        "truck"
+      ],
+      "avg_conf": 0.5143,
+      "inference_ms": 133.05
+    }
+  ]
+}

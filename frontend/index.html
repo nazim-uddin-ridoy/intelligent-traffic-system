@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangladesh Intelligent Traffic Violation Detection & E-Challan System | DMP & BRTA</title>
+  <link rel="stylesheet" href="/static/styles.css?v=7.0.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bd-gov-theme">
+  <!-- Official Bangladesh Government Masthead -->
+  <div class="gov-masthead">
+    <div class="gov-masthead-inner">
+      <span>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার &nbsp;|&nbsp; Government of the People's Republic of Bangladesh</span>
+      <span>Dhaka Metropolitan Police (DMP) &amp; BRTA · Road Transport Act 2018</span>
+    </div>
+  </div>
+
+  <!-- Top Global Navbar -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <div class="brand-logo bd-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="#006A4E"/>
+          <circle cx="11" cy="12" r="4.5" fill="#F42A41"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">BANGLADESH INTELLIGENT TRAFFIC</h1>
+        <p class="brand-subtitle">National Traffic Violation Detection, E-Challan &amp; ML Backend Platform</p>
+      </div>
+    </div>
+
+    <!-- Role-Scoped Switcher (Hidden on Login Gateway; Admin sees Dashboard + Backend & System; Citizen sees Citizen Portal) -->
+    <div class="view-switcher hidden" id="main-view-switcher">
+      <button id="btn-nav-admin" class="switcher-btn active" onclick="switchPortal('admin')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Operations Dashboard
+      </button>
+      <button id="btn-nav-citizen" class="switcher-btn hidden" onclick="switchPortal('citizen')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Citizen Portal
+      </button>
+      <button id="btn-nav-system" class="switcher-btn switcher-btn-lab" onclick="switchPortal('backend')" title="Database, Dataset, AI Model Training & Backend APIs">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        Backend &amp; System
+      </button>
+    </div>
+
+    <div class="nav-actions">
+      <div class="badge live-badge" id="nav-mode-badge">
+        <span class="pulse-dot"></span> <span id="nav-badge-text">PORTAL GATEWAY</span>
+      </div>
+      <div class="user-pill" id="nav-user-pill">
+        <span class="officer-icon" id="nav-user-icon">BD</span>
+        <span id="nav-user-text">Select Role to Sign In</span>
+      </div>
+      <a href="/docs" target="_blank" id="btn-nav-apidocs" class="btn btn-outline-info btn-sm nav-doc-link hidden" title="Interactive FastAPI OpenAPI Swagger UI">
+        API Docs
+      </a>
+      <a href="/manual.pdf" target="_blank" class="btn btn-secondary btn-sm nav-doc-link">
+        Manual
+      </a>
+      <a href="/report.docx" download id="btn-nav-report" class="btn btn-outline-success btn-sm nav-doc-link">
+        Report
+      </a>
+      <button id="btn-nav-logout" class="btn btn-outline-danger btn-sm" onclick="logoutCurrentPortal()" style="display: none;">
+        Sign Out
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== STEP 1: UNIFIED ROLE LOGIN GATEWAY ==================== -->
+  <main id="view-gateway" class="app-view active-view">
+    <section class="gateway-shell">
+      <div class="gateway-card">
+        <div class="gateway-top-header">
+          <span class="gov-section-tag">OFFICIAL DIGITAL ENFORCEMENT PORTAL</span>
+          <h2>Sign In to Bangladesh Traffic Enforcement System</h2>
+          <p>Select your access category below to enter your dedicated workspace.</p>
+        </div>
+
+        <!-- Option Bar: Admin vs Citizen/Rider -->
+        <div class="gateway-option-bar" id="gateway-role-tabs" role="tablist">
+          <button type="button" id="gw-tab-admin" class="gw-option-btn active" onclick="selectGatewayRole('admin')">
+            <span class="gw-opt-title">Authority / Admin Login</span>
+            <span class="gw-opt-sub">DMP Dashboard &amp; Backend Controls</span>
+          </button>
+          <button type="button" id="gw-tab-citizen" class="gw-option-btn" onclick="selectGatewayRole('citizen')">
+            <span class="gw-opt-title">Citizen / Rider Login</span>
+            <span class="gw-opt-sub">View E-Challan &amp; Pay Fine</span>
+          </button>
+        </div>
+
+        <!-- Option A: Admin Login Form -->
+        <section id="admin-login-view" class="gateway-form-panel">
+          <div class="login-card-header">
+            <div class="role-badge role-admin-badge">LAW ENFORCEMENT &amp; SYSTEM ADMINISTRATION</div>
+            <h3>DMP &amp; BRTA Authority Sign In</h3>
+            <p>Access live camera monitoring, AI video detection, BRTA database records, and backend system controls.</p>
+          </div>
+
+          <form id="admin-login-form" onsubmit="event.preventDefault(); submitAdminLogin();" class="login-form">
+            <div class="form-group mb-3">
+              <label class="form-label">DMP Police Badge / Officer ID: <span class="required-star">*</span></label>
+              <input type="text" id="admin-officer-id" class="form-input mono-font" value="DMP-5582" placeholder="e.g. DMP-5582 or admin" required />
+            </div>
+
+            <div class="form-group mb-3">
+              <label class="form-label">Security Passcode / PIN: <span class="required-star">*</span></label>
+              <input type="password" id="admin-password" class="form-input" value="dmp2026" placeholder="Enter secure passcode" required />
+            </div>
+
+            <div class="form-group mb-3">
+              <label class="form-label">Assigned Traffic Station / Division:</label>
+              <select id="admin-station" class="form-select">
+                <option value="Shahbagh Traffic Division (DMP)">Shahbagh Traffic Division (DMP Cam-04)</option>
+                <option value="Gulshan Traffic Zone (DMP)">Gulshan Traffic Zone (DMP)</option>
+                <option value="Dhanmondi Traffic Division (DMP)">Dhanmondi Traffic Division (DMP)</option>
+                <option value="BRTA Central Headquarters">BRTA Central Headquarters</option>
+              </select>
+            </div>
+
+            <div class="login-actions">
+              <button type="button" id="btn-admin-login" class="btn btn-primary btn-block" onclick="submitAdminLogin()">
+                <span>Sign In as Authority Admin</span> &rarr;
+              </button>
+              <button type="button" class="btn btn-outline-info btn-block btn-demo-quick" onclick="quickDemoAdminLogin()">
+                1-Click Demo Login (SI K. Rahman — DMP-5582)
+              </button>
+              <button type="button" id="btn-cancel-admin-login" class="btn btn-secondary btn-block hidden" onclick="cancelAdminLogin()">
+                &larr; Return to Active Dashboard
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Option B: Citizen / Rider Login Form -->
+        <section id="citizen-login-view" class="gateway-form-panel hidden">
+          <div class="login-card-header">
+            <div class="role-badge role-citizen-badge">CITIZEN &amp; MOTORIST E-CHALLAN PORTAL</div>
+            <h3>বাংলাদেশ নাগরিক ট্রাফিক ই-চালান লগইন</h3>
+            <p>Enter your registered mobile number and vehicle plate to inspect violation photos and settle fines via bKash.</p>
+          </div>
+
+          <form id="citizen-login-form" onsubmit="event.preventDefault(); submitCitizenLogin();" class="login-form">
+            <div class="form-group mb-3">
+              <label class="form-label">Registered Mobile Number or NID: <span class="required-star">*</span></label>
+              <input type="text" id="citizen-login-ident" class="form-input mono-font" value="01755552877" placeholder="e.g. 01755552877" required />
+            </div>
+
+            <div class="form-group mb-3">
+              <label class="form-label">BRTA Vehicle Registration Number: <span class="required-star">*</span></label>
+              <input type="text" id="citizen-login-plate" class="form-input mono-font uppercase" value="DHAKA METRO-LA 55-2877" placeholder="e.g. DHAKA METRO-LA 55-2877" required />
+            </div>
+
+            <div class="quick-preset-chips mb-3">
+              <span class="preset-label">Quick Vehicle Presets:</span>
+              <div class="chip-row">
+                <button type="button" class="mini-chip featured-chip" onclick="setCitizenPreset('DHAKA METRO-LA 55-2877')">LA 55-2877 (TVS Apache - Ridoy)</button>
+                <button type="button" class="mini-chip featured-chip" onclick="setCitizenPreset('DHAKA METRO-GA 31-9957')">GA 31-9957 (Toyota Allion)</button>
+                <button type="button" class="mini-chip" onclick="setCitizenPreset('DHAKA METRO-GA 13-4567')">GA 13-4567 (Car)</button>
+                <button type="button" class="mini-chip" onclick="setCitizenPreset('DHAKA METRO-HA 12-3456')">HA 12-3456 (Bike)</button>
+                <button type="button" class="mini-chip" onclick="setCitizenPreset('DHAKA METRO-LA 45-8912')">LA 45-8912 (Scooter)</button>
+                <button type="button" class="mini-chip" onclick="setCitizenPreset('CHATTA METRO-CHA 11-2233')">CHA 11-2233 (Microbus)</button>
+              </div>
+            </div>
+
+            <div class="login-actions">
+              <button type="button" id="btn-citizen-login" class="btn btn-primary btn-block" onclick="submitCitizenLogin()">
+                <span>Sign In as Citizen / Rider</span> &rarr;
+              </button>
+              <button type="button" class="btn btn-outline-info btn-block btn-demo-quick" onclick="quickDemoCitizenLogin()">
+                1-Click Demo Citizen Login (GA 31-9957)
+              </button>
+              <button type="button" id="btn-cancel-citizen-login" class="btn btn-secondary btn-block hidden" onclick="cancelCitizenLogin()">
+                &larr; Return to Citizen Portal
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <div class="login-card-footer">
+          <em>Role-isolated access under Bangladesh Road Transport Act 2018. Signing in directs you exclusively to your authorized portal.</em>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PANEL 1: AUTHORITY ADMIN DASHBOARD ==================== -->
+  <main id="view-admin" class="app-view">
+    <!-- State 1B: Admin Dashboard Content -->
+    <section id="admin-dashboard-view" class="portal-dashboard-screen">
+      <!-- Session Bar -->
+      <div class="dashboard-session-bar admin-bar" id="admin-session-bar">
+        <div class="session-info">
+          <span class="session-badge">ACTIVE OFFICER</span>
+          <strong id="admin-officer-label">SI K. Rahman (DMP #5582) - Shahbagh Traffic Division</strong>
+        </div>
+        <div class="session-actions">
+          <button class="btn btn-outline-info btn-sm" onclick="showAdminLoginForm()">Switch Officer ID</button>
+          <button class="btn btn-outline-danger btn-sm" onclick="logoutAdmin()">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Compact Showcase Runner (Collapsed cleanly by default on Dashboard) -->
+      <section class="demo-flow-hub collapsed" id="demo-flow-hub">
+        <div class="demo-hub-header">
+          <div class="demo-title-group">
+            <span class="live-pulse-badge">QUICK DEMO</span>
+            <h2 class="demo-heading">Live Enforcement Pipeline</h2>
+            <span class="demo-tagline">Detect Violation &rarr; Issue Challan &rarr; Owner Login &rarr; bKash Payment</span>
+          </div>
+          <div class="demo-header-actions">
+            <select id="demo-vehicle-select" class="form-select form-select-sm demo-inline-select" onchange="onDemoVehicleChange()">
+              <option value="DHAKA METRO-LA 55-2877|Motorcycle|Triple Riding|user_recorded_bike_triple_no_helmet.mp4" selected>LA 55-2877 — Bike: Triple Riding + No Helmet</option>
+              <option value="DHAKA METRO-LA 55-2877|Motorcycle|No Helmet|user_recorded_bike_no_helmet.mp4">LA 55-2877 — Bike: Helmetless Night Ride</option>
+              <option value="DHAKA METRO-GA 31-9957|Car|Over Speeding|real_highway_speed_violation_toyota_ga319957.mp4">GA 31-9957 — Car: Highway Speeding (84.6 km/h)</option>
+              <option value="DHAKA METRO-GA 31-9957|Car|Over Speeding|raw_real_car_speeding_toyota_ga319957.mp4">GA 31-9957 — Raw Highway Camera Stream</option>
+              <option value="DHAKA METRO-GA 31-9957|Car|Signal Jumping|real_toyota_ga319957_signal_violation.mp4">GA 31-9957 — Car: Red Light Signal Jump</option>
+              <option value="CHATTA METRO-CHA 11-2233|Car|Over Speeding|real_car_tracking_highway.mp4">CHA 11-2233 — Microbus: Highway Speeding</option>
+              <option value="DHAKA METRO-HA 12-3456|Motorcycle|No Helmet|real_motorcycle_no_helmet.mp4">HA 12-3456 — Bike: No Helmet (Day)</option>
+              <option value="DHAKA METRO-LA 45-8912|Motorcycle|Triple Riding|real_motorcycle_triple_riding.mp4">LA 45-8912 — Bike: Triple Riding (Day)</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="btn-run-step1" onclick="executeStep1Detection()">Run Detection</button>
+            <button type="button" class="btn btn-outline-info btn-sm" id="btn-upload-step1" onclick="document.getElementById('demo-file-input').click()">Upload Video</button>
+            <input type="file" id="demo-file-input" accept="video/mp4,video/avi,video/quicktime,video/x-matroska" style="display: none;" onchange="handleVivaHubFileUpload(this)" />
+            <button class="btn btn-demo-auto btn-sm" id="btn-demo-walkthrough" onclick="runFullAutoDemonstration()">Auto Demo</button>
+            <button class="btn btn-secondary btn-sm" onclick="toggleDemoHubCollapse()" id="btn-toggle-demo-hub">
+              <span id="demo-hub-toggle-icon">+ 4-Step Guide</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-steps-container" id="demo-steps-body">
+          <div class="demo-step-card active" id="demo-step-1">
+            <div class="step-card-top">
+              <span class="step-badge">STEP 01</span>
+              <span class="step-chip">YOLOv5n</span>
+            </div>
+            <div class="step-content">
+              <h4>Video Footage &amp; ANPR</h4>
+              <p>Select a scenario or upload recorded footage above to detect plates.</p>
+            </div>
+          </div>
+          <div class="demo-step-arrow">&rarr;</div>
+          <div class="demo-step-card" id="demo-step-2">
+            <div class="step-card-top">
+              <span class="step-badge">STEP 02</span>
+              <span class="step-chip">SQLite</span>
+            </div>
+            <div class="step-content">
+              <h4>E-Challan Issuance</h4>
+              <p id="demo-step-2-desc">Awaiting video detection to register BRTA case...</p>
+              <div class="step-result-box hidden" id="demo-step-2-result">
+                <div class="res-row"><span>Case ID:</span> <strong id="demo-res-challan">--</strong></div>
+                <div class="res-row"><span>Plate:</span> <strong id="demo-res-plate" class="plate-text-sm">--</strong></div>
+                <div class="res-row"><span>Fine:</span> <span class="fine-badge" id="demo-res-fine">৳0</span></div>
+                <div class="res-row"><span>Owner:</span> <strong id="demo-res-owner">--</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-step-arrow">&rarr;</div>
+          <div class="demo-step-card" id="demo-step-3">
+            <div class="step-card-top">
+              <span class="step-badge">STEP 03</span>
+              <span class="step-chip">Portal</span>
+            </div>
+            <div class="step-content">
+              <h4 id="demo-step-3-title">Vehicle Owner Portal</h4>
+              <p id="demo-step-3-desc">Log in under the registered owner to review evidence.</p>
+              <div class="step-control-group">
+                <button class="btn btn-success btn-sm btn-block" id="btn-run-step3" onclick="executeStep3OwnerLogin()" disabled>Log In as Owner &rarr;</button>
+              </div>
+            </div>
+          </div>
+          <div class="demo-step-arrow">&rarr;</div>
+          <div class="demo-step-card" id="demo-step-4">
+            <div class="step-card-top">
+              <span class="step-badge">STEP 04</span>
+              <span class="step-chip">bKash</span>
+            </div>
+            <div class="step-content">
+              <h4>Payment &amp; Clearance</h4>
+              <p id="demo-step-4-desc">Settle penalty via bKash &amp; download PDF receipt.</p>
+              <div class="step-control-group">
+                <button class="btn btn-outline-success btn-sm btn-block" id="btn-run-step4" onclick="executeStep4Payment()" disabled>Pay Fine via bKash</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-feedback-banner hidden" id="demo-feedback-banner">
+          <div class="feedback-left">
+            <span class="feedback-icon" id="demo-feedback-icon">!</span>
+            <span class="feedback-text" id="demo-feedback-text">Camera detected violation!</span>
+          </div>
+          <div class="feedback-right">
+            <button class="btn btn-accent btn-sm" id="btn-feedback-action" onclick="executeStep3OwnerLogin()">Switch to Owner Login &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Statistics KPI Row in BDT (৳) -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">TOTAL VIOLATIONS</span>
+            <div class="kpi-icon icon-danger">🚨</div>
+          </div>
+          <div class="kpi-value" id="kpi-total-violations">--</div>
+          <div class="kpi-subtext">Automated AI detections today</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">PENDING BRTA CHALLANS</span>
+            <div class="kpi-icon icon-warning">⏳</div>
+          </div>
+          <div class="kpi-value" id="kpi-pending-challans">--</div>
+          <div class="kpi-subtext" id="kpi-unpaid-amount">৳0 Uncollected Fine</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">MFS REVENUE COLLECTED</span>
+            <div class="kpi-icon icon-success">💰</div>
+          </div>
+          <div class="kpi-value" id="kpi-total-revenue">৳0</div>
+          <div class="kpi-subtext" id="kpi-paid-challans">0 Paid via bKash/Nagad</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">DHAKA URBAN SPEED LIMIT</span>
+            <div class="kpi-icon icon-info">⚡</div>
+          </div>
+          <div class="kpi-value">50 <span class="unit">km/h</span></div>
+          <div class="kpi-subtext">Sec 86, Road Transport Act 2018</div>
+        </div>
+      </section>
+
+      <!-- Clean Tabbed Dashboard Workspace (Zero Clutter) -->
+      <div class="detail-tabs-section">
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="live" onclick="switchDetailTab('live')">Live Camera &amp; Alerts</button>
+          <button class="tab-btn" data-tab="detector" onclick="switchDetailTab('detector')">AI Video Infraction Analyzer</button>
+          <button class="tab-btn" data-tab="history" onclick="switchDetailTab('history')">All Violations &amp; E-Challans</button>
+          <button class="tab-btn" data-tab="brta" onclick="switchDetailTab('brta')">BRTA Central Registry</button>
+        </div>
+
+        <!-- Tab 0: Live Camera & Alerts -->
+        <div id="tab-live" class="tab-content active-tab">
+          <div class="main-dashboard-grid">
+            <!-- Left Column: CCTV Stream & Control Console -->
+            <section class="cctv-panel">
+              <div class="panel-header">
+                <div class="panel-title-wrap">
+                  <span class="camera-indicator"></span>
+                  <h2>DMP LIVE CCTV FEED (CAM-04)</h2>
+                  <span class="tag-location">Shahbagh Intersection, Dhaka</span>
+                </div>
+                <div class="camera-controls">
+                  <button class="btn btn-outline-info btn-sm" onclick="openDriverLicenseModal('DK0123456L')">BRTA DL Registry</button>
+                  <button class="btn btn-secondary btn-sm" onclick="resetSimulation()">Restart Feed</button>
+                </div>
+              </div>
+
+              <div class="cctv-feed-wrapper">
+                <img id="live-stream-img" src="/api/stream" alt="Live CCTV Stream" />
+                <div class="stream-overlay-watermark">
+                  <span class="live-tag">● DMP AI VISION</span>
+                  <span id="stream-clock"></span>
+                </div>
+              </div>
+
+              <!-- Interactive Control Console: DMP Traffic Signal & Scenario Injector -->
+              <div class="traffic-controller-box">
+                <div class="control-col">
+                  <div class="control-label">DMP 3D TRAFFIC SIGNAL CONTROL:</div>
+                  <div class="signal-buttons">
+                    <button id="sig-red" class="btn-sig btn-sig-red active" onclick="setTrafficLight('RED')">RED</button>
+                    <button id="sig-yellow" class="btn-sig btn-sig-yellow" onclick="setTrafficLight('YELLOW')">YELLOW</button>
+                    <button id="sig-green" class="btn-sig btn-sig-green" onclick="setTrafficLight('GREEN')">GREEN</button>
+                    <button id="sig-auto" class="btn-sig btn-sig-auto" onclick="toggleAutoLight()">AUTO-CYCLE</button>
+                  </div>
+                </div>
+
+                <div class="control-col">
+                  <div class="control-label">TRIGGER BANGLADESH TEST SCENARIO:</div>
+                  <div class="scenario-buttons">
+                    <button class="btn btn-outline-danger btn-sm" onclick="triggerScenario('Signal Jumping')">Signal Jump (৳1,000)</button>
+                    <button class="btn btn-outline-warning btn-sm" onclick="triggerScenario('No Helmet')">No Helmet (৳1,000)</button>
+                    <button class="btn btn-outline-info btn-sm" onclick="triggerScenario('Triple Riding')">Triple Riding (৳2,000)</button>
+                    <button class="btn btn-outline-primary btn-sm" onclick="triggerScenario('Over Speeding')">Speed Trap (৳2,000)</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Right Column: Live Infraction Feed & ANPR Alerts -->
+            <section class="violations-live-panel">
+              <div class="panel-header">
+                <div class="panel-title-wrap">
+                  <h2>REAL-TIME INFRACTION STREAM</h2>
+                  <span class="badge badge-accent" id="badge-stream-count">LIVE</span>
+                </div>
+                <button class="btn btn-sm btn-outline" onclick="loadAllData()">Refresh</button>
+              </div>
+
+              <div class="violations-scroll-feed" id="live-violation-feed">
+                <div class="empty-placeholder">Loading infraction stream...</div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Tab 1: Violations Table -->
+        <div id="tab-history" class="tab-content">
+          <div class="table-filters-row">
+            <input type="text" id="table-search-input" placeholder="Search by Dhaka Metro Plate or Challan..." onkeyup="filterViolationsTable()" class="form-input" />
+            <select id="table-type-filter" onchange="filterViolationsTable()" class="form-select">
+              <option value="ALL">All Violation Types</option>
+              <option value="Signal Jumping">Signal Jumping (Sec 87)</option>
+              <option value="No Helmet">No Helmet (Sec 92(1))</option>
+              <option value="Triple Riding">Triple Riding (Sec 88)</option>
+              <option value="Over Speeding">Over Speeding (Sec 86)</option>
+            </select>
+            <select id="table-status-filter" onchange="filterViolationsTable()" class="form-select">
+              <option value="ALL">All Payment Statuses</option>
+              <option value="PENDING">PENDING</option>
+              <option value="PAID">PAID</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table" id="violations-table">
+              <thead>
+                <tr>
+                  <th>Challan Number</th>
+                  <th>BRTA Reg Number</th>
+                  <th>Registered Owner</th>
+                  <th>Violation Type</th>
+                  <th>Speed / Limit</th>
+                  <th>Fine (BDT)</th>
+                  <th>Timestamp</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="violations-table-body">
+                <tr><td colspan="9" class="text-center">Loading violations...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: AI Video Detector (Embedded Tool for Officers) -->
+        <div id="tab-detector" class="tab-content">
+          <div class="detector-feature-header">
+            <div class="feature-title-wrap">
+              <h3>AI Video Detector &amp; Infraction Analyzer</h3>
+              <p>Upload any CCTV, dashcam, or phone-recorded video clip (.mp4, .avi, .mov). The vision pipeline tracks moving vehicles, measures detection efficiency, extracts Bangladesh ANPR plates, and issues BRTA E-Challans.</p>
+            </div>
+            <div class="quick-category-video-box">
+              <div class="quick-group-block">
+                <span class="quick-box-label">Recorded Bike Footage (DHAKA METRO-LA 55-2877):</span>
+                <div class="quick-category-btn-row">
+                  <button type="button" class="btn btn-outline-danger btn-sm" onclick="analyzeCategoryVideo('user_recorded_bike_triple_no_helmet.mp4', 'Bike LA 55-2877 — Triple Riding &amp; No Helmet')">
+                    🏍️ Triple Riding + No Helmet
+                  </button>
+                  <button type="button" class="btn btn-outline-warning btn-sm" onclick="analyzeCategoryVideo('user_recorded_bike_no_helmet.mp4', 'Bike LA 55-2877 — Helmetless Night Ride')">
+                    🪖 Helmetless Rider
+                  </button>
+                </div>
+              </div>
+              <div class="quick-group-block" style="margin-top: 10px;">
+                <span class="quick-box-label">Benchmark Surveillance Clips:</span>
+                <div class="quick-category-btn-row">
+                  <button type="button" class="btn btn-outline-primary btn-sm" onclick="analyzeCategoryVideo('real_highway_speed_violation_toyota_ga319957.mp4', 'Highway Speeding (GA 31-9957)')">
+                    🏎️ Highway Speeding (GA 31-9957)
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm" onclick="analyzeCategoryVideo('real_traffic_signal_violation.mp4', 'Intersection Signal Jump')">
+                    🚦 Signal Jumping
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm" onclick="analyzeCategoryVideo('real_motorcycle_triple_riding.mp4', 'Daytime Triple Riding')">
+                    🛵 Triple Riding
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm" onclick="analyzeCategoryVideo('real_helmet_detection_stream.mp4', 'HD Helmetless Stream')">
+                    🏍️ HD Helmetless
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm" onclick="analyzeCategoryVideo('real_car_tracking_highway.mp4', 'Multi-Lane Highway')">
+                    🛣️ Highway Traffic
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="upload-dropzone-container" id="dropzone-area">
+            <div class="dropzone-box" onclick="document.getElementById('video-file-input').click()">
+              <input type="file" id="video-file-input" accept="video/mp4,video/avi,video/quicktime,video/x-matroska" style="display: none;" onchange="handleFileSelected(this)" />
+              <div class="dropzone-icon">📤</div>
+              <h4>Drop any recorded traffic video here, or click to browse</h4>
+              <p>Supports MP4, AVI, MOV, MKV • Real-time YOLOv5n + Oncoming Rider Fusion</p>
+              <div class="supported-tags">
+                <span>Over Speeding</span>
+                <span>Signal Jumping</span>
+                <span>No Helmet</span>
+                <span>Triple Riding</span>
+                <span>Efficiency Metrics</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="upload-progress-container" class="progress-section hidden">
+            <div class="progress-info">
+              <span id="progress-status-text">Initializing Computer Vision Pipeline...</span>
+              <span id="progress-pct-text">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+            <div class="progress-stages-row">
+              <span id="stage-upload" class="stage-pill active">1. Stream Upload</span>
+              <span id="stage-vision" class="stage-pill">2. YOLOv5n + Tracking</span>
+              <span id="stage-challan" class="stage-pill">3. ANPR &amp; E-Challan</span>
+            </div>
+          </div>
+
+          <!-- Real-Time AI Detection & E-Challan Issuance Action Hero Banner -->
+          <div id="video-action-hero" class="video-action-hero hidden">
+            <div class="action-hero-content">
+              <div class="hero-badge-row">
+                <span class="badge badge-danger">🚨 INFRACTION CONFIRMED BY AI</span>
+                <span class="badge badge-warning" id="hero-sec-badge">Section 87, Road Transport Act 2018</span>
+                <span class="badge badge-success">✓ BRTA E-CHALLAN GENERATED</span>
+              </div>
+              <div class="hero-main-row">
+                <div class="hero-plate-box">
+                  <span class="hero-plate-lbl">DETECTED LICENSE PLATE</span>
+                  <div class="hero-plate-frame">
+                    <img id="hero-plate-crop-img" class="hero-crop-img hidden" src="" alt="Crop" />
+                    <h2 id="hero-plate-text" class="plate-text-hero">DHAKA METRO-GA 31-9957</h2>
+                  </div>
+                  <span id="hero-veh-text" class="hero-veh-sub">Toyota Allion A15 (Silver Metallic)</span>
+                </div>
+                <div class="hero-details-box">
+                  <div class="hero-kv"><span>Registered Owner:</span> <strong id="hero-owner-name">Mohammad Tanvir Hossain</strong></div>
+                  <div class="hero-kv"><span>Phone / Login ID:</span> <strong id="hero-owner-phone">01712-319957</strong></div>
+                  <div class="hero-kv"><span>Issued Case Number:</span> <span class="mono-code" id="hero-challan-no">DMP-XXXXXXXX-XX</span></div>
+                  <div class="hero-kv"><span>Penalty Amount:</span> <span class="fine-badge-lg" id="hero-fine-amount">৳1,000</span></div>
+                </div>
+              </div>
+              <div class="hero-actions-row">
+                <a id="hero-pdf-link" href="#" target="_blank" class="btn btn-outline-primary">
+                  📄 View Official E-Challan PDF
+                </a>
+                <button type="button" class="btn btn-success btn-lg pulse-green" id="btn-hero-citizen-login" onclick="proceedToCitizenPortalFromUpload()">
+                  👤 Switch to Citizen Portal as Owner & Settle Fine (bKash) ➔
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="video-results-section" class="video-results-layout hidden">
+            <div class="video-player-panel">
+              <div class="panel-header">
+                <h3>AI ANNOTATED VIDEO PLAYBACK</h3>
+                <span class="badge badge-success" id="video-task-id-badge">TASK COMPLETED</span>
+              </div>
+              <div class="video-wrapper">
+                <video id="annotated-video-player" controls autoplay muted loop>
+                  <source id="annotated-video-source" src="" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="video-meta-bar">
+                <span id="video-duration-stat">Duration: --</span>
+                <span id="video-frames-stat">Frames: --</span>
+                <span id="video-vios-count-stat" class="fine-highlight">Violations Found: --</span>
+              </div>
+              <div id="video-efficiency-card" class="video-efficiency-card hidden">
+                <div class="eff-card-header">
+                  <span class="eff-card-title">📊 AI Detection Efficiency &amp; Performance Report</span>
+                  <span class="eff-engine-tag" id="eff-model-arch">YOLOv5n ONNX + MOT</span>
+                </div>
+                <div class="eff-grid">
+                  <div class="eff-metric-box">
+                    <span class="eff-val" id="eff-coverage">--%</span>
+                    <span class="eff-lbl">Frame Coverage</span>
+                  </div>
+                  <div class="eff-metric-box">
+                    <span class="eff-val" id="eff-confidence">--%</span>
+                    <span class="eff-lbl">Mean Confidence</span>
+                  </div>
+                  <div class="eff-metric-box">
+                    <span class="eff-val" id="eff-tracks">--</span>
+                    <span class="eff-lbl">Moving Violators</span>
+                  </div>
+                  <div class="eff-metric-box">
+                    <span class="eff-val" id="eff-fps">-- FPS</span>
+                    <span class="eff-lbl">Inference Speed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-panel">
+              <div class="panel-header">
+                <h3>DETECTED INFRACTIONS TIMELINE</h3>
+                <span class="badge badge-danger" id="timeline-vios-badge">0 INFRACTIONS</span>
+              </div>
+              <div class="timeline-scroll-area" id="detector-timeline-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: BRTA Central Vehicle Database -->
+        <div id="tab-brta" class="tab-content">
+          <div class="rto-search-box">
+            <label>Query National BRTA Motor Vehicle Registry:</label>
+            <div class="rto-input-wrap">
+              <input type="text" id="brta-search-input" placeholder="e.g. DHAKA METRO-GA 13-4567" class="form-input" value="DHAKA METRO-GA 13-4567" />
+              <button class="btn btn-primary" onclick="lookupBRTA()">Query Central BRTA</button>
+            </div>
+          </div>
+          <div id="brta-result-card" class="rto-card hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PANEL 3: DEDICATED BACKEND, DATABASE & ML CONSOLE ==================== -->
+  <main id="view-backend" class="app-view">
+    <section class="backend-workspace-shell">
+      <div class="sys-lab-banner">
+        <div>
+          <span class="gov-section-tag">SYSTEM ARCHITECTURE &amp; ML INFRASTRUCTURE</span>
+          <h3>Dedicated Backend Server, Relational Database &amp; YOLOv5n Training Lab</h3>
+          <p>Separate engineering console inspecting live FastAPI REST endpoints, SQLite tables (<code>data/traffic_system.db</code>), Bangladesh traffic YOLO dataset (<code>dataset/traffic_bd/</code>), and OpenCV DNN validation benchmarks.</p>
+        </div>
+        <div class="sys-lab-actions">
+          <a href="/docs" target="_blank" class="btn btn-outline-info btn-sm">Open Swagger /docs</a>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-refresh-syslab" onclick="loadSystemLab(true)">Refresh Live Telemetry</button>
+        </div>
+      </div>
+
+      <!-- Clean Full-Stack Architecture Pipeline Flow -->
+      <div class="sys-arch-flow">
+        <div class="sys-arch-node">
+          <span class="arch-layer">FRONTEND LAYER</span>
+          <strong>HTML5 / CSS3 / Vanilla JS</strong>
+          <small>Citizen Portal &amp; Admin Dashboard</small>
+        </div>
+        <div class="sys-arch-arrow">&harr;</div>
+        <div class="sys-arch-node">
+          <span class="arch-layer">BACKEND API SERVER</span>
+          <strong>FastAPI + Uvicorn ASGI</strong>
+          <small>backend/main.py &amp; services/</small>
+        </div>
+        <div class="sys-arch-arrow">&harr;</div>
+        <div class="sys-arch-node">
+          <span class="arch-layer">AI / COMPUTER VISION</span>
+          <strong>YOLOv5n ONNX + OpenCV DNN</strong>
+          <small>models/yolov5n.onnx &amp; dataset/traffic_bd/</small>
+        </div>
+        <div class="sys-arch-arrow">&harr;</div>
+        <div class="sys-arch-node">
+          <span class="arch-layer">RELATIONAL DATABASE</span>
+          <strong>SQLite 3 Relational Engine</strong>
+          <small>data/traffic_system.db (7 Tables)</small>
+        </div>
+      </div>
+
+      <!-- Top Stack Telemetry Strip -->
+      <div class="sys-kpi-grid" id="sys-kpi-grid">
+        <div class="sys-kpi-card">
+          <span class="sys-kpi-label">FASTAPI REST BACKEND</span>
+          <strong class="sys-kpi-val" id="sys-api-count">-- Routes</strong>
+          <span class="sys-kpi-sub" id="sys-runtime-stack">Python + FastAPI + OpenCV</span>
+        </div>
+        <div class="sys-kpi-card">
+          <span class="sys-kpi-label">SQLITE RELATIONAL DB</span>
+          <strong class="sys-kpi-val" id="sys-db-rows">-- Rows</strong>
+          <span class="sys-kpi-sub" id="sys-db-file">data/traffic_system.db</span>
+        </div>
+        <div class="sys-kpi-card">
+          <span class="sys-kpi-label">NEURAL MODEL WEIGHTS</span>
+          <strong class="sys-kpi-val" id="sys-model-size">-- MB</strong>
+          <span class="sys-kpi-sub" id="sys-model-meta">YOLOv5n ONNX · 132 Layers</span>
+        </div>
+        <div class="sys-kpi-card">
+          <span class="sys-kpi-label">BD-TRAFFIC YOLO DATASET</span>
+          <strong class="sys-kpi-val" id="sys-dataset-counts">-- Frames</strong>
+          <span class="sys-kpi-sub" id="sys-dataset-boxes">-- Annotated Boxes</span>
+        </div>
+      </div>
+
+      <!-- Sub-Section Switcher -->
+      <div class="sys-subtabs">
+        <button type="button" class="sys-subtab-btn active" data-sub="database" onclick="switchSystemSubtab('database')">1. Live SQLite Database</button>
+        <button type="button" class="sys-subtab-btn" data-sub="model" onclick="switchSystemSubtab('model')">2. Dataset &amp; AI Model Lab</button>
+        <button type="button" class="sys-subtab-btn" data-sub="backend" onclick="switchSystemSubtab('backend')">3. FastAPI Endpoints &amp; Live Tester</button>
+        <button type="button" class="sys-subtab-btn" data-sub="audit" onclick="switchSystemSubtab('audit')">4. System Audit Trail</button>
+      </div>
+
+      <!-- Sub-panel 1: Live SQLite Database Inspector -->
+      <div id="sys-panel-database" class="sys-subpanel active">
+        <div class="sys-panel-header">
+          <div>
+            <h4>SQLite Table Explorer (<code>data/traffic_system.db</code>)</h4>
+            <span class="sys-muted" id="sys-db-summary-line">Select any relational table to inspect live schema &amp; records</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadDatabaseInspector()">Query DB Now</button>
+        </div>
+        <div class="sys-table-pills" id="sys-db-table-pills"></div>
+        <div class="sys-schema-strip" id="sys-db-schema-strip"></div>
+        <div class="table-responsive sys-db-grid-wrap">
+          <table class="data-table sys-db-table" id="sys-db-data-table">
+            <thead id="sys-db-thead"></thead>
+            <tbody id="sys-db-tbody">
+              <tr><td class="text-center">Loading SQLite tables...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sub-panel 2: Dataset, Validation Benchmark & Training Pipeline -->
+      <div id="sys-panel-model" class="sys-subpanel">
+        <div class="sys-model-grid">
+          <div class="sys-card">
+            <div class="sys-panel-header">
+              <div>
+                <h4>Measured ONNX Evaluation Benchmark</h4>
+                <span class="sys-muted" id="sys-eval-timestamp">Empirical OpenCV DNN run on validation split</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-run-model-eval" onclick="rerunModelEvaluation()">Re-run Validation</button>
+            </div>
+            <div class="sys-eval-metrics" id="sys-eval-metrics-row"></div>
+            <div class="sys-class-bars" id="sys-class-bars"></div>
+          </div>
+
+          <div class="sys-card">
+            <div class="sys-panel-header">
+              <div>
+                <h4>Validation Bounding-Box Predictions</h4>
+                <span class="sys-muted">Real annotated frames from <code>dataset/traffic_bd/val_predictions/</code></span>
+              </div>
+            </div>
+            <div class="sys-val-gallery" id="sys-val-gallery"></div>
+          </div>
+        </div>
+
+        <div class="sys-code-grid">
+          <div class="sys-card">
+            <div class="sys-panel-header">
+              <h4>YOLO Dataset Manifest (<code>dataset/traffic_bd/data.yaml</code>)</h4>
+            </div>
+            <pre class="sys-code-block" id="sys-data-yaml-code">Loading data.yaml...</pre>
+          </div>
+          <div class="sys-card">
+            <div class="sys-panel-header">
+              <h4>Model Training &amp; ONNX Export Script (<code>scripts/train_yolo_model.py</code>)</h4>
+            </div>
+            <pre class="sys-code-block" id="sys-train-script-code">Loading training script...</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel 3: FastAPI Backend Routes & Live JSON Tester -->
+      <div id="sys-panel-backend" class="sys-subpanel">
+        <div class="sys-panel-header">
+          <div>
+            <h4>Registered FastAPI REST Endpoints</h4>
+            <span class="sys-muted">Live routes inspected directly from <code>backend.main:app</code></span>
+          </div>
+          <input type="text" id="sys-route-filter" class="form-input form-input-sm sys-route-search" placeholder="Filter endpoints (e.g. challans, brta, system)..." oninput="filterBackendRoutes()" />
+        </div>
+        <div class="sys-routes-layout">
+          <div class="table-responsive sys-routes-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Endpoint Path</th>
+                  <th>Summary</th>
+                  <th>Test</th>
+                </tr>
+              </thead>
+              <tbody id="sys-routes-tbody"></tbody>
+            </table>
+          </div>
+          <div class="sys-api-tester-box">
+            <div class="sys-tester-head">
+              <span>Live Backend JSON Response</span>
+              <code id="sys-tester-url">GET /api/health</code>
+            </div>
+            <pre class="sys-code-block sys-json-output" id="sys-tester-output">Click "Test" on any GET endpoint to inspect real server JSON output.</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel 4: System Audit Trail -->
+      <div id="sys-panel-audit" class="sys-subpanel">
+        <div class="sys-panel-header">
+          <div>
+            <h4>Anti-Corruption System Audit Trail</h4>
+            <span class="sys-muted">Immutable automated backend log of detections, E-Challans, and MFS transactions</span>
+          </div>
+        </div>
+        <div class="audit-list" id="audit-list-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PANEL 2: CITIZEN PUBLIC E-CHALLAN PANEL ==================== -->
+  <main id="view-citizen" class="app-view">
+    <!-- State 2B: Citizen Dashboard Content -->
+    <section id="citizen-dashboard-view" class="portal-dashboard-screen">
+      <!-- Session Bar -->
+      <div class="dashboard-session-bar citizen-bar" id="citizen-session-bar">
+        <div class="session-info">
+          <span class="session-badge-green">🇧🇩 VERIFIED CITIZEN</span>
+          <strong id="citizen-user-label">Mohammad Rafiqul Islam (Vehicle: DHAKA METRO-GA 13-4567)</strong>
+        </div>
+        <div class="session-actions">
+          <button class="btn btn-outline-info btn-sm" onclick="showCitizenLoginForm()">🔍 Switch Vehicle / Plate</button>
+          <button class="btn btn-outline-danger btn-sm" onclick="logoutCitizen()">🚪 Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Official Government Citizen Banner -->
+      <div class="citizen-hero-banner">
+        <div class="citizen-hero-content">
+          <div class="govt-badge-row">
+            <span class="govt-seal">🇧🇩</span>
+            <div>
+              <div class="govt-org-name">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার | Government of the People's Republic of Bangladesh</div>
+              <h1 class="citizen-portal-heading">বাংলাদেশ নাগরিক ট্রাফিক ই-চালান ও জরিমানা পরিশোধ পোর্টাল</h1>
+              <div class="citizen-portal-sub">Bangladesh Citizen Traffic E-Challan & Online Fine Settlement Portal</div>
+            </div>
+          </div>
+          <p class="citizen-hero-desc">
+            Official Bangladesh Road Transport Authority (BRTA) & Dhaka Metropolitan Police (DMP) public portal.
+            Review photographic violation evidence, settle fines online via bKash, Nagad, Rocket, Upay, or Cards, and download tamper-proof clearance certificates under Road Transport Act 2018.
+          </p>
+          
+          <div class="citizen-trust-badges">
+            <span class="trust-badge">🔒 256-Bit SSL Encrypted National Gateway</span>
+            <span class="trust-badge">🏛️ Central BRTA Database Integrated</span>
+            <span class="trust-badge">⚡ Instant Digital Clearance Receipt</span>
+            <span class="trust-badge">📞 BRTA Helpline: 16107 | DMP 999</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="citizen-portal-body">
+        <!-- Search & Verification Console -->
+        <section class="citizen-search-section">
+          <div class="search-card-unified">
+            <div class="search-card-header">
+              <h3>🔍 Search Vehicle Traffic Records & E-Challans</h3>
+              <span class="search-hint">Enter your BRTA Registration Number or DMP Challan ID</span>
+            </div>
+
+            <div class="citizen-input-group">
+              <div class="input-icon-wrap">
+                <span class="input-icon">🚗</span>
+                <input type="text" id="citizen-search-input" placeholder="e.g. DHAKA METRO-GA 13-4567 or DMP-20260920-ABCD" value="DHAKA METRO-GA 13-4567" class="citizen-main-input" onkeydown="if(event.key==='Enter') citizenSearchChallans()" />
+              </div>
+              <button class="btn btn-primary btn-search-lg" onclick="citizenSearchChallans()">
+                <span>Search Records</span> ➔
+              </button>
+            </div>
+
+            <div class="quick-test-vehicles">
+              <span class="quick-label">⚡ Quick Demo Vehicles:</span>
+              <div class="quick-chips-row">
+                <button type="button" class="quick-chip-btn" onclick="quickSearch('DHAKA METRO-LA 55-2877')">
+                  ⭐ 🏍️ LA 55-2877 (TVS Apache RTR)
+                </button>
+                <button type="button" class="quick-chip-btn" onclick="quickSearch('DHAKA METRO-GA 31-9957')">
+                  🚗 GA 31-9957 (Toyota Allion)
+                </button>
+                <button type="button" class="quick-chip-btn" onclick="quickSearch('DHAKA METRO-GA 13-4567')">
+                  🚗 GA 13-4567 (Private Car)
+                </button>
+                <button type="button" class="quick-chip-btn" onclick="quickSearch('DHAKA METRO-HA 12-3456')">
+                  🏍️ HA 12-3456 (Motorcycle)
+                </button>
+                <button type="button" class="quick-chip-btn" onclick="quickSearch('DHAKA METRO-LA 45-8912')">
+                  🛵 LA 45-8912 (Two-Wheeler)
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Central BRTA Vehicle & Owner Profile Card -->
+        <section id="citizen-vehicle-summary" class="citizen-vehicle-card hidden"></section>
+
+        <!-- Outstanding Unpaid E-Challans Section -->
+        <section class="citizen-challans-section">
+          <div class="section-title-bar">
+            <div class="title-left">
+              <h2>PENDING E-CHALLANS & VIOLATION EVIDENCE</h2>
+              <span class="badge badge-danger" id="citizen-pending-count-badge">0 ACTION REQUIRED</span>
+            </div>
+            <div class="title-right">
+              <span class="law-tag">⚖️ Road Transport Act 2018</span>
+            </div>
+          </div>
+
+          <div id="citizen-challans-list" class="citizen-challan-cards-grid">
+            <div class="empty-state-citizen">
+              <span class="empty-icon-lg">🔎</span>
+              <h3>Enter Vehicle Registration or Challan Number</h3>
+              <p>Search your vehicle number above to view photographic proof, statutory sections, and pay fines via bKash / Nagad.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cleared / Paid E-Challans Section -->
+        <section id="citizen-cleared-section" class="citizen-cleared-section hidden">
+          <div class="section-title-bar">
+            <div class="title-left">
+              <h2>CLEARED E-CHALLANS & PAYMENT RECEIPTS</h2>
+              <span class="badge badge-success" id="citizen-cleared-count-badge">0 CLEARED</span>
+            </div>
+          </div>
+          <div id="citizen-paid-list" class="citizen-challan-cards-grid"></div>
+        </section>
+
+        <!-- Citizen Legal Notice & Rights Guidance -->
+        <section class="citizen-legal-notice">
+          <div class="notice-card">
+            <div class="notice-icon">📋</div>
+            <div class="notice-content">
+              <h4>Statutory Notice Under Section 114, Road Transport Act 2018</h4>
+              <p>
+                Automated traffic violation citations must be settled within <strong>15 calendar days</strong> from the date of detection.
+                Unpaid challans are automatically synced with the BRTA Central Motor Vehicle Registry, which freezes vehicle Fitness Certificate renewal, Tax Token extension, and route permits until all outstanding dues are paid.
+              </p>
+              <div class="notice-subtext">
+                <span>Need help? Call BRTA Citizen Support at <strong>16107</strong> or DMP Traffic Division Helpline <strong>999</strong>.</span>
+                <span>Citizens have the constitutional right to contest erroneous citations by clicking "Dispute / Contest Fine" on any pending challan.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== BRTA ELECTRONIC DRIVING LICENSE (DL) REGISTRY MODAL ==================== -->
+  <div id="license-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog modal-lg license-dialog">
+      <!-- Modal Header -->
+      <div class="modal-header license-header">
+        <div class="license-title-wrap">
+          <div class="govt-seal-mini">🇧🇩</div>
+          <div>
+            <h3>BRTA NATIONAL ELECTRONIC DRIVING LICENCE REGISTRY</h3>
+            <span class="license-subtitle">Bangladesh Road Transport Authority • Microprocessor Smart Card Verification (ISO/IEC 7816)</span>
+          </div>
+        </div>
+        <button class="btn-close" onclick="closeDriverLicenseModal()">✕</button>
+      </div>
+
+      <!-- Real-Time Server Connectivity & Encryption Status Banner -->
+      <div class="dl-connectivity-banner">
+        <div class="conn-item">
+          <span class="conn-dot online"></span>
+          <span>HOST: <strong>dl.brta.gov.bd</strong> (Tejgaon Central DC)</span>
+        </div>
+        <div class="conn-item">
+          <span>PROTOCOL: <strong>TLS 1.3 / mTLS (AES-256-GCM)</strong></span>
+        </div>
+        <div class="conn-item">
+          <span>LATENCY: <strong id="dl-ping-time">12.4 ms</strong></span>
+        </div>
+        <div class="conn-item">
+          <span>AFIS ENGINE: <strong style="color: #34D399;">NEC 10-PRINT MATCHED (99.4%)</strong></span>
+        </div>
+      </div>
+
+      <div class="modal-body license-body">
+        <!-- Quick Driver Profile Switcher -->
+        <div class="dl-driver-selector-bar">
+          <span class="selector-label">Select Registered Driver Profile:</span>
+          <div class="driver-chips-group">
+            <button class="driver-chip active" id="chip-dk0123456l" onclick="loadDriverLicenseModal('DK0123456L')">
+              🚗 Mohammad Rafiqul (Toyota Premio)
+            </button>
+            <button class="driver-chip" id="chip-dk0882194m" onclick="loadDriverLicenseModal('DK0882194M')">
+              🏍️ Tanvir Ahmed (Bajaj Pulsar)
+            </button>
+            <button class="driver-chip" id="chip-dk0458912p" onclick="loadDriverLicenseModal('DK0458912P')">
+              🛵 Nusrat Jahan (Yamaha FZS)
+            </button>
+            <button class="driver-chip" id="chip-ct0112233m" onclick="loadDriverLicenseModal('CT0112233M')">
+              🚐 Syed Farhan (Noah Hybrid)
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Card Display Section (Interactive Front/Back View) -->
+        <div class="dl-interactive-showcase">
+          <div class="dl-card-preview-container">
+            <div class="card-side-tabs">
+              <button class="btn-side-tab active" id="btn-show-front" onclick="switchLicenseCardSide('front')">
+                🪪 View Front (Photo &amp; Smart Chip)
+              </button>
+              <button class="btn-side-tab" id="btn-show-back" onclick="switchLicenseCardSide('back')">
+                🔄 View Back (Address, Classes &amp; QR)
+              </button>
+            </div>
+
+            <div class="dl-card-viewport">
+              <img id="dl-card-img-front" src="/static/assets/licenses/license_dk0123456l_front.png" alt="Smart Card Front" class="dl-card-img" />
+              <img id="dl-card-img-back" src="/static/assets/licenses/license_dk0123456l_back.png" alt="Smart Card Back" class="dl-card-img hidden" />
+            </div>
+
+            <div class="dl-chip-telemetry-badge">
+              <span class="chip-icon">💳</span>
+              <span>EMV Smart Chip Serial: <strong id="dl-chip-uid" class="mono-font text-cyan">BD-EMV-9941-8821</strong></span>
+              <span class="badge badge-success">CHIP APDU VERIFIED</span>
+            </div>
+          </div>
+
+          <!-- Comprehensive BRTA DL Record & Compliance Table -->
+          <div class="dl-data-tables-panel">
+            <!-- 1. Driver Demographic Identity -->
+            <div class="dl-info-card">
+              <h4>1. Personal &amp; Biometric Identity (BRTA + NID Sync)</h4>
+              <div class="dl-kv-grid">
+                <div class="dl-kv"><span>Full Name:</span> <strong id="dl-name-en">Mohammad Rafiqul Islam</strong></div>
+                <div class="dl-kv"><span>বাংলা নাম:</span> <strong id="dl-name-bn">মোহাম্মদ রফিকুল ইসলাম</strong></div>
+                <div class="dl-kv"><span>Father / Husband:</span> <span id="dl-father">Late Abdul Mannan Islam</span></div>
+                <div class="dl-kv"><span>Date of Birth:</span> <strong id="dl-dob">14-06-1985</strong></div>
+                <div class="dl-kv"><span>Blood Group:</span> <span class="blood-pill" id="dl-blood">B+ (+ve)</span></div>
+                <div class="dl-kv"><span>National ID (NID):</span> <span class="mono-font" id="dl-nid">19852691234500012</span></div>
+              </div>
+            </div>
+
+            <!-- 2. Driving License Credentials & Validity -->
+            <div class="dl-info-card">
+              <h4>2. Licensing Credentials &amp; Statutory Authority</h4>
+              <div class="dl-kv-grid">
+                <div class="dl-kv"><span>Licence Number:</span> <strong class="dl-highlight mono-font" id="dl-number-display">DK0123456L</strong></div>
+                <div class="dl-kv"><span>Licence Type:</span> <span id="dl-type">NON-PROFESSIONAL</span></div>
+                <div class="dl-kv"><span>Issuing Circle:</span> <span id="dl-circle">BRTA Dhaka Metro Circle-1 (Mirpur)</span></div>
+                <div class="dl-kv"><span>Issue Date:</span> <span id="dl-issue">10-04-2018</span></div>
+                <div class="dl-kv"><span>Valid Upto:</span> <strong style="color:#00E676;" id="dl-expiry">09-04-2028</strong></div>
+                <div class="dl-kv"><span>Licence Status:</span> <span class="badge badge-success" id="dl-status-badge">ACTIVE / VALID</span></div>
+              </div>
+            </div>
+
+            <!-- 3. Demerit Points & Compliance Gauge (Section 114, RTA 2018) -->
+            <div class="dl-info-card points-card">
+              <div class="points-header">
+                <h4>3. Demerit Points &amp; Penalty Gauge (Road Transport Act 2018)</h4>
+                <span class="points-score" id="dl-points-score">2 / 12 Points Accrued</span>
+              </div>
+              <div class="points-progress-bar">
+                <div class="points-fill" id="dl-points-fill" style="width: 16.6%;"></div>
+              </div>
+              <p class="points-caption" id="dl-points-caption">
+                ✅ <strong>10 Points Remaining</strong>. Under Section 114, reaching 12 demerit points results in automatic driving license suspension for 1 year.
+              </p>
+            </div>
+
+            <!-- 4. Permitted Vehicle Classes & Endorsements -->
+            <div class="dl-info-card">
+              <h4>4. Authorized Vehicle Classes &amp; Endorsements</h4>
+              <div class="classes-pills" id="dl-classes-container">
+                <span class="class-pill active">🚗 Light Motor Vehicle (Private Car / Microbus)</span>
+                <span class="class-pill active">🏍️ Motorcycle (Two-Wheeler)</span>
+              </div>
+              <div class="linked-veh-box">
+                <span>Associated Motor Vehicle Reg:</span>
+                <strong class="mono-font" style="color: #FBBF24;" id="dl-linked-plate">DHAKA METRO-GA 13-4567</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer license-footer">
+        <button class="btn btn-secondary" onclick="closeDriverLicenseModal()">Close</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Print BRTA Verification Certificate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EVIDENCE INSPECTION MODAL ==================== -->
+  <div id="evidence-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3 id="modal-title">BRTA Violation Evidence Review</h3>
+          <span class="badge badge-danger" id="modal-vio-type">SIGNAL JUMPING</span>
+        </div>
+        <button class="btn-close" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="evidence-grid">
+          <div class="evidence-box main-box">
+            <label>1. Full CCTV Scene Snapshot (Annotated with Bounding Box)</label>
+            <div class="img-frame">
+              <img id="modal-main-img" src="" alt="Full Scene Snapshot" />
+            </div>
+          </div>
+
+          <div class="evidence-sub-col">
+            <div class="evidence-box">
+              <label>2. Bangladesh ANPR Plate Crop</label>
+              <div class="img-frame plate-frame">
+                <img id="modal-plate-img" src="" alt="License Plate Crop" />
+              </div>
+              <div class="plate-text-display" id="modal-plate-text">--</div>
+            </div>
+
+            <div class="evidence-box dl-evidence-box">
+              <label>3. Driver Identification & Smart Driving License</label>
+              <div class="driver-match-duo">
+                <div class="img-frame face-frame">
+                  <img id="modal-face-img" src="" alt="Rider Face Crop" />
+                  <span class="face-badge-overlay">AFIS 99.4%</span>
+                </div>
+                <div class="license-mini-frame" onclick="openDriverLicenseModalFromEvidence()" title="Click to view full Smart Card Driving License">
+                  <img id="modal-dl-preview-img" src="/static/assets/licenses/license_dk0123456l_front.png" alt="Smart Card Driving License" />
+                  <span class="dl-badge-overlay">🪪 SMART CARD DL</span>
+                </div>
+              </div>
+              <div class="face-text-display" id="modal-face-status">
+                <span>Matched: <strong id="modal-dl-driver-name">Mohammad Rafiqul Islam</strong> (DL: <span id="modal-dl-number">DK0123456L</span>)</span>
+                <button type="button" class="btn-link-action" onclick="openDriverLicenseModalFromEvidence()">View Card & Chip Data ➔</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-info-grid">
+          <div class="info-card">
+            <h4>Infraction Summary</h4>
+            <p><strong>Challan No:</strong> <span id="modal-challan-no">--</span></p>
+            <p><strong>Offense:</strong> <span id="modal-offense">--</span></p>
+            <p><strong>Statutory Section:</strong> <span id="modal-section">--</span></p>
+            <p><strong>Location:</strong> <span id="modal-location">--</span></p>
+            <p><strong>Speed:</strong> <span id="modal-speed">--</span></p>
+            <p><strong>Fine Amount:</strong> <span class="fine-highlight" id="modal-fine">৳0</span></p>
+          </div>
+
+          <div class="info-card">
+            <h4>Registered Owner (BRTA Record)</h4>
+            <p><strong>Owner Name:</strong> <span id="modal-owner-name">--</span></p>
+            <p><strong>Vehicle Model:</strong> <span id="modal-veh-model">--</span></p>
+            <p><strong>Contact:</strong> <span id="modal-owner-phone">--</span></p>
+            <p><strong>Address:</strong> <span id="modal-owner-address">--</span></p>
+            <p><strong>Payment Status:</strong> <span id="modal-pay-status" class="status-badge">--</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+        <button class="btn btn-outline-info" id="modal-dl-btn" onclick="openDriverLicenseModalFromEvidence()">🪪 View BRTA Smart Driving License</button>
+        <a id="modal-pdf-btn" href="#" target="_blank" class="btn btn-primary">📄 Download Official BRTA E-Challan PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BANGLADESH IN-DEPTH PAYMENT MODAL (MFS & BANKING) ==================== -->
+  <div id="payment-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog modal-md payment-multi-dialog">
+      <!-- Modal Header -->
+      <div class="modal-header payment-header">
+        <div class="payment-header-title">
+          <span class="govt-mini-flag">🇧🇩</span>
+          <div>
+            <h3 id="pay-modal-main-title">BRTA & DMP Traffic Fine Payment Gateway</h3>
+            <span class="pay-modal-subtitle">Bangladesh Bank Regulated National Payment Settlement System</span>
+          </div>
+        </div>
+        <button class="btn-close" onclick="closePaymentModal()">✕</button>
+      </div>
+
+      <!-- Payment Stepper Indicator -->
+      <div class="pay-stepper-bar">
+        <div class="pay-step-pill active" id="pay-nav-step-1">
+          <span class="pill-num">1</span> Choose MFS / Bank
+        </div>
+        <div class="pay-step-arrow">➔</div>
+        <div class="pay-step-pill" id="pay-nav-step-2">
+          <span class="pill-num">2</span> Enter TrxID & Pay
+        </div>
+        <div class="pay-step-arrow">➔</div>
+        <div class="pay-step-pill" id="pay-nav-step-3">
+          <span class="pill-num">3</span> Official Clearance
+        </div>
+      </div>
+
+      <div class="modal-body payment-body">
+        <!-- ================= STAGE 1: SELECT GATEWAY & REVIEW ================= -->
+        <div id="pay-stage-1" class="pay-stage-view">
+          <div class="pay-summary-box">
+            <div class="pay-row">
+              <span>Challan Number:</span>
+              <strong id="pay-challan-id" class="mono-font" style="color: #38BDF8;">--</strong>
+            </div>
+            <div class="pay-row">
+              <span>BRTA Reg Number:</span>
+              <strong id="pay-vehicle-no" class="mono-font" style="color: #00E676;">--</strong>
+            </div>
+            <div class="pay-row">
+              <span>Violation / Offense:</span>
+              <span id="pay-offense-desc" style="color: #F8FAFC;">--</span>
+            </div>
+            <div class="pay-row">
+              <span>Govt Gateway Convenience Fee:</span>
+              <span style="color: #00E676; font-weight: 700;">৳0.00 (Exempt)</span>
+            </div>
+            <div class="pay-total-row">
+              <span>Total Payable Amount:</span>
+              <span class="pay-amount" id="pay-amount-display">৳0</span>
+            </div>
+          </div>
+
+          <div class="payment-category-tabs">
+            <label class="form-label font-bold mb-2">Select Payment Method Category:</label>
+            
+            <!-- Category 1: MFS -->
+            <div class="payment-group-label">📱 Bangladeshi Mobile Financial Services (MFS):</div>
+            <div class="method-options-grid">
+              <label class="method-card-new active" onclick="selectPaymentGateway('bKash')">
+                <input type="radio" name="pay-method-choice" value="bKash" checked />
+                <div class="method-logo-badge bkash-badge">
+                  <div class="mfs-icon-wrap bkash-wrap">
+                    <img src="/static/assets/logos/bkash.svg" alt="bKash" class="mfs-logo-img bkash-img" />
+                  </div>
+                  <div class="mfs-details">
+                    <strong>bKash (বিকাশ)</strong>
+                    <small>Official Merchant Checkout</small>
+                  </div>
+                </div>
+              </label>
+
+              <label class="method-card-new" onclick="selectPaymentGateway('Nagad')">
+                <input type="radio" name="pay-method-choice" value="Nagad" />
+                <div class="method-logo-badge nagad-badge">
+                  <div class="mfs-icon-wrap nagad-wrap">
+                    <img src="/static/assets/logos/nagad.svg" alt="Nagad" class="mfs-logo-img nagad-img" />
+                  </div>
+                  <div class="mfs-details">
+                    <strong>Nagad (নগদ)</strong>
+                    <small>Postal Dept MFS Gateway</small>
+                  </div>
+                </div>
+              </label>
+
+              <label class="method-card-new" onclick="selectPaymentGateway('Rocket')">
+                <input type="radio" name="pay-method-choice" value="Rocket" />
+                <div class="method-logo-badge rocket-badge">
+                  <div class="mfs-icon-wrap rocket-wrap">
+                    <img src="/static/assets/logos/rocket.svg" alt="DBBL Rocket" class="mfs-logo-img rocket-img" />
+                  </div>
+                  <div class="mfs-details">
+                    <strong>DBBL Rocket (রকেট)</strong>
+                    <small>Dutch-Bangla Bank MFS</small>
+                  </div>
+                </div>
+              </label>
+
+              <label class="method-card-new" onclick="selectPaymentGateway('Upay')">
+                <input type="radio" name="pay-method-choice" value="Upay" />
+                <div class="method-logo-badge upay-badge">
+                  <div class="mfs-icon-wrap upay-wrap">
+                    <img src="/static/assets/logos/upay.svg" alt="Upay" class="mfs-logo-img upay-img" />
+                  </div>
+                  <div class="mfs-details">
+                    <strong>Upay (ইউপে)</strong>
+                    <small>UCB Fintech Limited</small>
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Category 2: Bank & Treasury -->
+            <div class="payment-group-label mt-3">🏛️ Bangladesh Bank & Treasury Channels:</div>
+            <div class="method-options-grid">
+              <label class="method-card-new" onclick="selectPaymentGateway('Sonali Bank')">
+                <input type="radio" name="pay-method-choice" value="Sonali Bank" />
+                <div class="method-logo-badge sonali-badge">
+                  <div class="mfs-icon-wrap sonali-wrap">
+                    <img src="/static/assets/logos/sonali_bank.svg" alt="Sonali Bank" class="mfs-logo-img sonali-img" />
+                  </div>
+                  <div class="mfs-details">
+                    <strong>Sonali Bank e-Challan</strong>
+                    <small>Govt Treasury A-Challan</small>
+                  </div>
+                </div>
+              </label>
+
+              <label class="method-card-new" onclick="selectPaymentGateway('NexusPay')">
+                <input type="radio" name="pay-method-choice" value="NexusPay" />
+                <div class="method-logo-badge card-badge">
+                  <div class="mfs-icon-wrap nexus-wrap">
+                    <img src="/static/assets/logos/nexuspay.svg" alt="Cards / NexusPay" class="mfs-logo-img nexus-img" />
+                  </div>
+                  <div class="mfs-details">
+                    <strong>Cards / NexusPay</strong>
+                    <small>Visa, Mastercard, Q-Cash</small>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="stage-actions mt-3">
+            <button class="btn btn-secondary" onclick="closePaymentModal()">Cancel</button>
+            <button class="btn btn-primary btn-proceed-gateway" onclick="proceedToActualGatewayPanel()">
+              <span>Proceed to Selected Payment Panel</span> ➔
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= STAGE 2: ACTUAL SELECTED GATEWAY PANEL ================= -->
+        <div id="pay-stage-2" class="pay-stage-view hidden">
+          <!-- Back button -->
+          <div class="gateway-back-row">
+            <button class="btn btn-outline-info btn-xs" onclick="backToGatewaySelection()">
+              ← Change Payment Method
+            </button>
+            <span class="secured-badge">🔒 256-Bit SSL Secured Session</span>
+          </div>
+
+          <!-- DYNAMIC PANEL A: bKash Actual Panel -->
+          <div id="gateway-panel-bkash" class="gateway-panel-card bkash-theme hidden">
+            <div class="gateway-banner-bkash">
+              <div class="brand-row">
+                <div class="brand-brand">
+                  <div class="header-logo-wrap bkash-hdr-wrap">
+                    <img src="/static/assets/logos/bkash.svg" alt="bKash Logo" class="gateway-header-logo" />
+                  </div>
+                  <span class="bkash-text">bKash Payment</span>
+                </div>
+                <div class="merchant-info">
+                  <div class="m-name">DMP & BRTA Traffic Enforcement</div>
+                  <div class="m-id">Merchant ID: 01700998822</div>
+                </div>
+              </div>
+              <div class="amount-tag-bkash">
+                <span>Amount:</span> <strong id="bkash-display-amount">৳1,000</strong>
+              </div>
+            </div>
+
+            <div class="gateway-form-container">
+              <div class="form-group mb-3">
+                <label class="gateway-label">Your bKash Account Number: <span class="req">*</span></label>
+                <div class="input-with-icon">
+                  <span class="prefix-flag">+880</span>
+                  <input type="text" id="bkash-account-number" class="form-input mono-font" value="01711234567" placeholder="01XXXXXXXXX" />
+                </div>
+              </div>
+
+              <!-- Transaction ID Input (The user's key requirement!) -->
+              <div class="form-group mb-3">
+                <div class="label-with-helper">
+                  <label class="gateway-label">bKash Transaction ID (TrxID): <span class="req">*</span></label>
+                  <button type="button" class="btn-quick-fill" onclick="generateAndFillTrxId('BKASH')">
+                    ⚡ Auto-Generate TrxID
+                  </button>
+                </div>
+                <input type="text" id="bkash-trx-id" class="form-input mono-font uppercase" value="9A7BK381X" placeholder="e.g. 9A7BK381X or BK88912" />
+                <small class="field-hint">Enter the 8-10 digit Transaction ID (TrxID) received via bKash confirmation SMS.</small>
+              </div>
+
+              <div class="form-group mb-3">
+                <label class="gateway-label">bKash PIN / OTP (Optional Sandbox Security):</label>
+                <input type="password" id="bkash-pin" class="form-input" value="12345" placeholder="Enter PIN" maxlength="5" />
+              </div>
+
+              <div class="gateway-actions">
+                <button type="button" class="btn btn-bkash-confirm btn-block" id="btn-submit-bkash" onclick="submitInDepthPayment('bKash')">
+                  <span>Confirm bKash Payment (৳1,000)</span> ➔
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DYNAMIC PANEL B: Nagad Actual Panel -->
+          <div id="gateway-panel-nagad" class="gateway-panel-card nagad-theme hidden">
+            <div class="gateway-banner-nagad">
+              <div class="brand-row">
+                <div class="brand-brand">
+                  <div class="header-logo-wrap nagad-hdr-wrap">
+                    <img src="/static/assets/logos/nagad.svg" alt="Nagad Logo" class="gateway-header-logo" />
+                  </div>
+                  <span class="nagad-text">নগদ (Nagad)</span>
+                </div>
+                <div class="merchant-info">
+                  <div class="m-name">DMP Traffic Fine Settlement</div>
+                  <div class="m-id">Merchant: Post Office Digital MFS</div>
+                </div>
+              </div>
+              <div class="amount-tag-nagad">
+                <span>Amount:</span> <strong id="nagad-display-amount">৳1,000</strong>
+              </div>
+            </div>
+
+            <div class="gateway-form-container">
+              <div class="form-group mb-3">
+                <label class="gateway-label">Your Nagad Mobile Account Number: <span class="req">*</span></label>
+                <input type="text" id="nagad-account-number" class="form-input mono-font" value="01711234567" placeholder="01XXXXXXXXX" />
+              </div>
+
+              <div class="form-group mb-3">
+                <div class="label-with-helper">
+                  <label class="gateway-label">Nagad Transaction ID (TrxID): <span class="req">*</span></label>
+                  <button type="button" class="btn-quick-fill" onclick="generateAndFillTrxId('NAGAD')">
+                    ⚡ Auto-Generate TrxID
+                  </button>
+                </div>
+                <input type="text" id="nagad-trx-id" class="form-input mono-font uppercase" value="NG882194X" placeholder="e.g. NG882194X" />
+              </div>
+
+              <div class="form-group mb-3">
+                <label class="gateway-label">Nagad PIN:</label>
+                <input type="password" id="nagad-pin" class="form-input" value="1234" placeholder="4-digit PIN" maxlength="4" />
+              </div>
+
+              <div class="gateway-actions">
+                <button type="button" class="btn btn-nagad-confirm btn-block" id="btn-submit-nagad" onclick="submitInDepthPayment('Nagad')">
+                  <span>Confirm Nagad Payment (৳1,000)</span> ➔
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DYNAMIC PANEL C: Rocket / Upay Panel -->
+          <div id="gateway-panel-rocket" class="gateway-panel-card rocket-theme hidden">
+            <div class="gateway-banner-rocket">
+              <div class="brand-row">
+                <div class="brand-brand">
+                  <div class="header-logo-wrap rocket-hdr-wrap">
+                    <img src="/static/assets/logos/rocket.svg" alt="Rocket Logo" class="gateway-header-logo" />
+                  </div>
+                  <span class="rocket-text">DBBL Rocket</span>
+                </div>
+                <div class="merchant-info">
+                  <div class="m-name">Govt DMP & BRTA Biller #334</div>
+                </div>
+              </div>
+              <div class="amount-tag-rocket">
+                <span>Amount:</span> <strong id="rocket-display-amount">৳1,000</strong>
+              </div>
+            </div>
+
+            <div class="gateway-form-container">
+              <div class="form-group mb-3">
+                <label class="gateway-label">12-Digit Rocket Account Number: <span class="req">*</span></label>
+                <input type="text" id="rocket-account-number" class="form-input mono-font" value="017112345678" placeholder="01XXXXXXXXXX" />
+              </div>
+
+              <div class="form-group mb-3">
+                <div class="label-with-helper">
+                  <label class="gateway-label">Rocket Transaction ID (TrxID): <span class="req">*</span></label>
+                  <button type="button" class="btn-quick-fill" onclick="generateAndFillTrxId('ROCKET')">
+                    ⚡ Auto-Generate TrxID
+                  </button>
+                </div>
+                <input type="text" id="rocket-trx-id" class="form-input mono-font uppercase" value="RK774129" placeholder="e.g. RK774129" />
+              </div>
+
+              <div class="gateway-actions">
+                <button type="button" class="btn btn-rocket-confirm btn-block" id="btn-submit-rocket" onclick="submitInDepthPayment('Rocket')">
+                  <span>Confirm Rocket Payment</span> ➔
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DYNAMIC PANEL D: Sonali Bank / Treasury / Cards Panel -->
+          <div id="gateway-panel-bank" class="gateway-panel-card bank-theme hidden">
+            <div class="gateway-banner-bank">
+              <div class="brand-row">
+                <div class="brand-brand">
+                  <div class="header-logo-wrap sonali-hdr-wrap">
+                    <img src="/static/assets/logos/sonali_bank.svg" alt="Sonali Bank Logo" class="gateway-header-logo" />
+                  </div>
+                  <span class="bank-text">Sonali Bank e-Challan</span>
+                </div>
+                <div class="merchant-info">
+                  <div class="m-name">Government Treasury A-Challan Portal</div>
+                  <div class="m-id">Head: 1-1141-0000-2681 (Traffic Fines)</div>
+                </div>
+              </div>
+              <div class="amount-tag-bank">
+                <span>Amount:</span> <strong id="bank-display-amount">৳1,000</strong>
+              </div>
+            </div>
+
+            <div class="gateway-form-container">
+              <div class="form-group mb-3">
+                <label class="gateway-label">Bank Account / Card / Deposit Reference: <span class="req">*</span></label>
+                <input type="text" id="bank-account-number" class="form-input mono-font" value="SB-A-CHALLAN-902144" placeholder="Enter bank reference" />
+              </div>
+
+              <div class="form-group mb-3">
+                <div class="label-with-helper">
+                  <label class="gateway-label">Treasury Transaction ID / Scroll No: <span class="req">*</span></label>
+                  <button type="button" class="btn-quick-fill" onclick="generateAndFillTrxId('SONALI')">
+                    ⚡ Auto-Generate Scroll ID
+                  </button>
+                </div>
+                <input type="text" id="bank-trx-id" class="form-input mono-font uppercase" value="TR-DMP-88319" placeholder="e.g. TR-DMP-88319" />
+              </div>
+
+              <div class="gateway-actions">
+                <button type="button" class="btn btn-bank-confirm btn-block" id="btn-submit-bank" onclick="submitInDepthPayment('Sonali Bank')">
+                  <span>Authorize Treasury Payment</span> ➔
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading state overlay -->
+          <div id="payment-verifying-overlay" class="pay-verifying-box hidden">
+            <div class="spinner-pulse"></div>
+            <h4 id="verifying-status-title">Connecting to Bangladesh Bank MFS Gateway...</h4>
+            <p id="verifying-status-desc">Validating Transaction ID with core banking switch...</p>
+          </div>
+        </div>
+
+        <!-- ================= STAGE 3: OFFICIAL CLEARANCE RECEIPT ================= -->
+        <div id="pay-stage-3" class="pay-stage-view hidden">
+          <div class="payment-success-card">
+            <div class="success-seal">✓</div>
+            <h3 class="success-heading">TRAFFIC FINE SETTLED & CLEARED</h3>
+            <p class="success-sub">Official clearance recorded in Central BRTA Motor Vehicle Registry.</p>
+
+            <div class="receipt-details-box">
+              <div class="rec-row">
+                <span>Challan Number:</span>
+                <strong id="rec-challan-no">--</strong>
+              </div>
+              <div class="rec-row">
+                <span>Vehicle Registration:</span>
+                <strong id="rec-plate-no">--</strong>
+              </div>
+              <div class="rec-row">
+                <span>Payment Gateway:</span>
+                <div class="rec-gateway-val">
+                  <img id="rec-gateway-logo" src="/static/assets/logos/bkash.svg" alt="Gateway" class="rec-logo-mini" />
+                  <span id="rec-method" class="rec-badge-mfs">bKash</span>
+                </div>
+              </div>
+              <div class="rec-row">
+                <span>Verified Transaction ID:</span>
+                <strong id="rec-trx-id" class="mono-font rec-trx">--</strong>
+              </div>
+              <div class="rec-row">
+                <span>Total Amount Paid:</span>
+                <strong id="rec-amount" style="color: #00E676; font-size: 15px;">৳0</strong>
+              </div>
+              <div class="rec-row">
+                <span>Timestamp:</span>
+                <span id="rec-timestamp">--</span>
+              </div>
+            </div>
+
+            <div class="receipt-actions">
+              <a id="btn-download-receipt-pdf" href="#" target="_blank" class="btn btn-primary btn-block">
+                📄 Download Official BRTA Clearance Certificate (PDF)
+              </a>
+              <button type="button" class="btn btn-secondary btn-block mt-2" onclick="closePaymentModal()">
+                Close & View Cleared Dashboard
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CITIZEN DISPUTE / GRIEVANCE MODAL ==================== -->
+  <div id="dispute-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3>Contest Citation / File Citizen Dispute</h3>
+          <span class="badge badge-warning">BRTA REVIEW BOARD</span>
+        </div>
+        <button class="btn-close" onclick="closeDisputeModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="dispute-summary-box">
+          <p><strong>Challan Number:</strong> <span id="disp-challan-id">--</span></p>
+          <p><strong>Alleged Offense:</strong> <span id="disp-offense">--</span></p>
+          <p><strong>Fine Amount:</strong> <span id="disp-amount" class="fine-highlight">৳0</span></p>
+        </div>
+
+        <form id="dispute-form" onsubmit="event.preventDefault(); submitDispute();">
+          <div class="form-group mb-3">
+            <label class="form-label">Primary Grounds of Dispute / Objection: <span class="required" style="color:#EF4444;">*</span></label>
+            <select id="disp-reason-select" class="form-select" required>
+              <option value="">-- Select Valid Statutory Ground --</option>
+              <option value="Emergency medical transit / Patient transport">Emergency medical transit / Patient transport (জরুরি চিকিৎসা/রোগী পরিবহন)</option>
+              <option value="Cloned, fake, or incorrectly recognized license plate">Cloned, fake, or incorrectly recognized license plate (ভুল বা নকল নম্বর প্লেট)</option>
+              <option value="Vehicle was reported stolen / unauthorized possession">Vehicle was reported stolen / unauthorized possession (চুরি হওয়া যান)</option>
+              <option value="Directed through signal by on-duty traffic police officer">Directed through signal by on-duty traffic police officer (দায়িত্বরত পুলিশ কর্মকর্তার নির্দেশে)</option>
+              <option value="Signal light was defective / timer malfunction">Signal light was defective / timer malfunction (সিগন্যাল বাতির ত্রুটি)</option>
+              <option value="Vehicle sold / ownership transfer pending in BRTA">Vehicle sold / ownership transfer pending in BRTA (যানবাহন বিক্রয় সম্পন্ন)</option>
+              <option value="Other statutory objection">Other statutory objection (অন্যান্য আইনগত কারণ)</option>
+            </select>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group mb-3">
+              <label class="form-label">Appellant / Citizen Name:</label>
+              <input type="text" id="disp-citizen-name" class="form-input" value="Mohammad Rafiqul Islam" required />
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">Contact Mobile (SMS Updates):</label>
+              <input type="text" id="disp-citizen-phone" class="form-input" value="01711234567" required />
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label class="form-label">Detailed Explanation & Supporting Statements:</label>
+            <textarea id="disp-notes" class="form-textarea" rows="3" placeholder="Provide factual context or incident description for the BRTA Review Board..."></textarea>
+          </div>
+
+          <div class="dispute-notice-pill">
+            ⚠️ <em>Under DMP traffic regulations, submitting false representations is punishable under Section 105 of the Penal Code. All CCTV video streams are preserved for digital verification.</em>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeDisputeModal()">Cancel</button>
+        <button class="btn btn-warning" id="btn-submit-dispute" onclick="submitDispute()">⚖️ Submit Dispute to BRTA Review Board</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIVE CAMERA SCANNER HUD OVERLAY MODAL ==================== -->
+  <div id="scanner-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog modal-md scanner-dialog">
+      <div class="modal-header scanner-header">
+        <div class="scanner-title-wrap">
+          <span class="scanner-rec-dot" id="scanner-rec-dot">● AI LIVE</span>
+          <h3>Traffic Violation Scanner</h3>
+          <span class="scanner-cam-id" id="scanner-cam-id">VISION CORE</span>
+        </div>
+        <button class="btn-close" onclick="closeScannerModal()">✕</button>
+      </div>
+
+      <div class="modal-body scanner-body">
+        <div class="scanner-viewport">
+          <img id="scanner-frame-img" class="hidden" src="/evidence/VIO-DMP-2026-0001_main.jpg" alt="Captured Proof" />
+          <video id="scanner-video-player" class="scanner-video-feed hidden" controls autoplay muted loop playsinline></video>
+          
+          <!-- Animated Laser Scan Line (visible during active inference only) -->
+          <div class="scanner-laser-line" id="scanner-laser-line"></div>
+          
+          <!-- Bounding Reticle (visible during active inference only) -->
+          <div class="scanner-reticle" id="scanner-reticle">
+            <div class="reticle-corner top-left"></div>
+            <div class="reticle-corner top-right"></div>
+            <div class="reticle-corner bottom-left"></div>
+            <div class="reticle-corner bottom-right"></div>
+            <div class="reticle-tag" id="scanner-reticle-tag">ANALYZING STREAM...</div>
+          </div>
+
+          <div class="scanner-hud-overlay">
+            <div class="hud-left">
+              <div>FPS: <span id="scanner-fps">30.0</span></div>
+              <div>LOC: <span id="scanner-loc">DHAKA METRO CORRIDOR</span></div>
+            </div>
+            <div class="hud-right">
+              <div>STATUS: <span id="scanner-status-lbl" style="color:#38BDF8;">SCANNING</span></div>
+              <div>COVERAGE: <span id="scanner-conf">--</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scanner-view-toggle hidden" id="scanner-view-toggle">
+          <button type="button" class="btn btn-sm btn-outline-primary active" id="btn-view-ai-video" onclick="switchScannerMedia('video')">
+            📹 Annotated AI Video
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-view-ai-snap" onclick="switchScannerMedia('snapshot')">
+            📸 Captured Evidence Frame
+          </button>
+        </div>
+
+        <div class="scanner-telemetry-box">
+          <div class="tele-item tele-plate-item">
+            <span class="tele-label">ANPR Number Plate</span>
+            <div class="tele-plate-wrap">
+              <img id="scanner-plate-crop" class="scanner-plate-crop-img hidden" src="" alt="Number Plate Crop" />
+              <div class="tele-plate" id="scanner-plate-display">Scanning...</div>
+            </div>
+          </div>
+          <div class="tele-item">
+            <span class="tele-label">Detected Infraction</span>
+            <div class="tele-vio" id="scanner-vio-display">Running Vision Core...</div>
+          </div>
+          <div class="tele-item">
+            <span class="tele-label">Registered Owner</span>
+            <div class="tele-owner" id="scanner-owner-display">Querying BRTA...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer scanner-footer">
+        <button class="btn btn-secondary btn-sm" onclick="closeScannerModal()">Close</button>
+        <button class="btn btn-primary btn-sm btn-pulse-glow" id="btn-scanner-proceed" onclick="proceedFromScannerToStep3()">
+          👤 Switch to Owner Portal &amp; Pay Fine ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/config.js?v=1.0.0"></script>
+  <script src="/static/app.js?v=4.0.0"></script>
+</body>
+</html>

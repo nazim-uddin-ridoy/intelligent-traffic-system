@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 503" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-back-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAFBF8" />
+      <stop offset="50%" stop-color="#F3F7F2" />
+      <stop offset="100%" stop-color="#EBF1EA" />
+    </linearGradient>
+    <clipPath id="card-back-clip">
+      <rect x="0" y="0" width="768" height="503" rx="24" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-back-clip)">
+    <rect x="0" y="0" width="768" height="503" fill="url(#bg-back-grad)" stroke="#D1D5DB" stroke-width="2" />
+
+    <!-- Magnetic Stripe -->
+    <rect x="0" y="18" width="768" height="50" fill="#111827" />
+
+    <!-- Categories Table Header -->
+    <rect x="24" y="78" width="720" height="22" rx="4" fill="#065F46" />
+    <text x="34" y="93" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">CLASS</text>
+    <text x="110" y="93" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">CATEGORY</text>
+    <text x="230" y="93" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">VEHICLE TYPE</text>
+    <text x="560" y="93" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">ISSUE DATE</text>
+    <text x="650" y="93" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">VALIDITY</text>
+
+    <!-- Table Rows -->
+    
+        <rect x="24" y="88" width="720" height="24" fill="rgba(255,255,255,0.7)" stroke="#E2E8F0" stroke-width="1" />
+        <text x="34" y="104" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">CLASS 1</text>
+        <text x="110" y="104" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">MOTORCYCLE</text>
+        <text x="230" y="104" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">Two-Wheeled Motor Vehicles (With/Without Gear)</text>
+        <text x="560" y="104" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">10-04-2018</text>
+        <text x="650" y="104" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">09-04-2028</text>
+        
+        <rect x="24" y="112" width="720" height="24" fill="rgba(255,255,255,0.7)" stroke="#E2E8F0" stroke-width="1" />
+        <text x="34" y="128" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">CLASS 2</text>
+        <text x="110" y="128" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">LIGHT</text>
+        <text x="230" y="128" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">Motor Car, Jeep, Microbus (GVW < 2,500 kg)</text>
+        <text x="560" y="128" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">10-04-2018</text>
+        <text x="650" y="128" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">09-04-2028</text>
+        
+
+    <!-- Middle Row: Address Box -->
+    <g transform="translate(24, 195)">
+      <rect x="0" y="0" width="480" height="110" rx="8" fill="rgba(255,255,255,0.75)" stroke="#CBD5E1" stroke-width="1" />
+      <text x="12" y="20" font-family="'Segoe UI', Nirmala UI, sans-serif" font-size="11" font-weight="700" fill="#7A2525">স্থায়ী ঠিকানা / PERMANENT ADDRESS</text>
+      <text x="12" y="38" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#111827">House 42, Road 11, Dhanmondi, Dhaka-1209</text>
+      <text x="12" y="58" font-family="'Segoe UI', Nirmala UI, sans-serif" font-size="11" font-weight="700" fill="#7A2525">জাতীয় পরিচয়পত্র নং / NID NO.</text>
+      <text x="12" y="76" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#111827">19852691234500012</text>
+      <text x="12" y="94" font-family="'Segoe UI', Nirmala UI, sans-serif" font-size="11" font-weight="700" fill="#7A2525">জরুরী যোগাযোগ / EMERGENCY CONTACT</text>
+      <text x="250" y="94" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#111827">+880 1711-234567 (BLOOD: B+)</text>
+    </g>
+
+    <!-- Fingerprint Box -->
+    <g transform="translate(520, 195)">
+      <rect x="0" y="0" width="86" height="110" rx="8" fill="rgba(255,255,255,0.75)" stroke="#CBD5E1" stroke-width="1" />
+      <path d="M43,30 C35,30 29,36 29,44 C29,52 35,58 43,58 C51,58 57,52 57,44 C57,36 51,30 43,30 Z M43,36 C47.4,36 51,39.6 51,44 C51,48.4 47.4,52 43,52 C38.6,52 35,48.4 35,44 C35,39.6 38.6,36 43,36 Z" fill="#065F46" />
+      <text x="43" y="98" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#4B5563">AFIS 10-PRINT</text>
+    </g>
+
+    <!-- QR Box -->
+    <g transform="translate(620, 195)">
+      <rect x="0" y="0" width="124" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+      <image href="data:image/png;base64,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" x="12" y="8" width="100" height="85" />
+      <text x="62" y="102" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#065F46">BRTA DL CHECK</text>
+    </g>
+
+    <!-- Statutory Notice -->
+    <g transform="translate(24, 320)">
+      <rect x="0" y="0" width="720" height="38" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1" />
+      <text x="12" y="16" font-family="'Segoe UI', Nirmala UI, sans-serif" font-size="10.5" font-weight="600" fill="#92400E">এই কার্ডটি গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের সম্পত্তি। পাওয়া গেলে নিকটস্থ থানা বা বিআরটিএ অফিসে জমা দিন।</text>
+      <text x="12" y="30" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="600" fill="#92400E">This card is the property of the People's Republic of Bangladesh. If found, please return to any Police Station or nearest BRTA office.</text>
+    </g>
+
+    <!-- Machine Readable Zone (MRZ) -->
+    <g transform="translate(24, 372)">
+      <rect x="0" y="0" width="720" height="66" rx="6" fill="#111827" />
+      <text x="20" y="22" font-family="'Courier New', Courier, monospace" font-size="14.5" font-weight="700" fill="#F3F4F6" letter-spacing="2">IDBGD0123456L4<<<<<<<<<<<<<<<<</text>
+      <text x="20" y="42" font-family="'Courier New', Courier, monospace" font-size="14.5" font-weight="700" fill="#F3F4F6" letter-spacing="2">8506145M2804098BGD<<<<<<<<<<<4</text>
+      <text x="20" y="60" font-family="'Courier New', Courier, monospace" font-size="14.5" font-weight="700" fill="#F3F4F6" letter-spacing="2">ISLAM<<MOHAMMAD<RAFIQUL<<<<<<<</text>
+    </g>
+  </g>
+</svg>

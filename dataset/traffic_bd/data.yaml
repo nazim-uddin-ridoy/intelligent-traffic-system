@@ -1,0 +1,12 @@
+# Bangladesh Intelligent Traffic & Violation AI Dataset (YOLO Format)
+path: C:/Users/Ridoy/.gemini/antigravity/scratch/intelligent-traffic-system/dataset/traffic_bd
+train: images/train
+val: images/val
+
+nc: 5
+names:
+  0: car
+  1: motorcycle
+  2: bus
+  3: truck
+  4: person

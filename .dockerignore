@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.git/
+.venv/
+venv/
+
+# Exclude 4.5+ GB local test databases, generated PDFs, uploads & temp frames
+data/traffic.db
+data/traffic_system.db
+data/challans/
+data/processed_videos/
+data/uploads/
+data/evidence/VIO-*
+data/evidence/TEST-*
+data/evidence/bike_sample_*
+data/evidence/test_*
+data/evidence/hud_preview_check.jpg
+
+/*.jpg
+/*.mp4
+*.docx
+tests/
+build_*.py
+generate_manual.py
+project_manual.html
+project_manual.pdf
+*.log

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 503" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-back-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAFBF8" />
+      <stop offset="50%" stop-color="#F3F7F2" />
+      <stop offset="100%" stop-color="#EBF1EA" />
+    </linearGradient>
+    <clipPath id="card-back-clip">
+      <rect x="0" y="0" width="768" height="503" rx="24" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-back-clip)">
+    <rect x="0" y="0" width="768" height="503" fill="url(#bg-back-grad)" stroke="#D1D5DB" stroke-width="2" />
+
+    <!-- Magnetic Stripe -->
+    <rect x="0" y="18" width="768" height="50" fill="#111827" />
+
+    <!-- Categories Table Header -->
+    <rect x="24" y="78" width="720" height="22" rx="4" fill="#065F46" />
+    <text x="34" y="93" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">CLASS</text>
+    <text x="110" y="93" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">CATEGORY</text>
+    <text x="230" y="93" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">VEHICLE TYPE</text>
+    <text x="560" y="93" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">ISSUE DATE</text>
+    <text x="650" y="93" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">VALIDITY</text>
+
+    <!-- Table Rows -->
+    
+        <rect x="24" y="88" width="720" height="24" fill="rgba(255,255,255,0.7)" stroke="#E2E8F0" stroke-width="1" />
+        <text x="34" y="104" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">CLASS 2</text>
+        <text x="110" y="104" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">LIGHT</text>
+        <text x="230" y="104" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">Motor Car, Jeep, Microbus (GVW < 2,500 kg)</text>
+        <text x="560" y="104" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">12-11-2019</text>
+        <text x="650" y="104" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">11-11-2029</text>
+        
+        <rect x="24" y="112" width="720" height="24" fill="rgba(255,255,255,0.7)" stroke="#E2E8F0" stroke-width="1" />
+        <text x="34" y="128" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">CLASS 3</text>
+        <text x="110" y="128" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">MEDIUM</text>
+        <text x="230" y="128" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">Medium Motor Vehicle / Commercial Bus / Minibus</text>
+        <text x="560" y="128" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">12-11-2019</text>
+        <text x="650" y="128" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">11-11-2029</text>
+        
+        <rect x="24" y="136" width="720" height="24" fill="rgba(255,255,255,0.7)" stroke="#E2E8F0" stroke-width="1" />
+        <text x="34" y="152" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">CLASS 4</text>
+        <text x="110" y="152" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">PSV</text>
+        <text x="230" y="152" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">Public Service Vehicle & Passenger Transport</text>
+        <text x="560" y="152" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">12-11-2019</text>
+        <text x="650" y="152" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1F2937">11-11-2029</text>
+        
+
+    <!-- Middle Row: Address Box -->
+    <g transform="translate(24, 195)">
+      <rect x="0" y="0" width="480" height="110" rx="8" fill="rgba(255,255,255,0.75)" stroke="#CBD5E1" stroke-width="1" />
+      <text x="12" y="20" font-family="'Segoe UI', Nirmala UI, sans-serif" font-size="11" font-weight="700" fill="#7A2525">স্থায়ী ঠিকানা / PERMANENT ADDRESS</text>
+      <text x="12" y="38" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#111827">24 Agrabad Commercial Area, Chattogram</text>
+      <text x="12" y="58" font-family="'Segoe UI', Nirmala UI, sans-serif" font-size="11" font-weight="700" fill="#7A2525">জাতীয় পরিচয়পত্র নং / NID NO.</text>
+      <text x="12" y="76" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#111827">19892695544100078</text>
+      <text x="12" y="94" font-family="'Segoe UI', Nirmala UI, sans-serif" font-size="11" font-weight="700" fill="#7A2525">জরুরী যোগাযোগ / EMERGENCY CONTACT</text>
+      <text x="250" y="94" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#111827">+880 1610-998877 (BLOOD: AB+)</text>
+    </g>
+
+    <!-- Fingerprint Box -->
+    <g transform="translate(520, 195)">
+      <rect x="0" y="0" width="86" height="110" rx="8" fill="rgba(255,255,255,0.75)" stroke="#CBD5E1" stroke-width="1" />
+      <path d="M43,30 C35,30 29,36 29,44 C29,52 35,58 43,58 C51,58 57,52 57,44 C57,36 51,30 43,30 Z M43,36 C47.4,36 51,39.6 51,44 C51,48.4 47.4,52 43,52 C38.6,52 35,48.4 35,44 C35,39.6 38.6,36 43,36 Z" fill="#065F46" />
+      <text x="43" y="98" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#4B5563">AFIS 10-PRINT</text>
+    </g>
+
+    <!-- QR Box -->
+    <g transform="translate(620, 195)">
+      <rect x="0" y="0" width="124" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+      <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAABuCAAAAADjMHknAAAFl0lEQVRoBb3BUWoEiRVFMZ39L/qGB0VX2uOQ+bLU/KXmLzV/qflLzV9q/lLzl5q/1Pyl5i81f6n5S80rvxgxj5gTI0bMyS/mo3nlFyPmEXNixIg5+cV8NK/8YsQ8Yk6MGDEnv5iP5hXzJebkMSfm5Mwj5kvMR/OK+RJz8pgTc3LmEfMl5qN5xXyJOXnMiTk584j5EvPRvGLkMWLkMSdGzjxixMhjxHw0rxh5jBh5zImRM48YMfIYMR/NK0YeI0Yec2LkzCNGjDxGzEfzipHHiJHXvPKaEyOPEfPRvGLkMWLkNa+85sTIY8R8NK8YeYwYec0rrzkx8hgxH80rRh4jRsyJkTNi5DFi5DFiPppXjDxGjJgTI2fEyGPEyGPEfDSvGHmMGDEnRs6IkceIkceI+WheMV9iHjFiHvkyYr7EfDSvmC8xjxgxj3wZMV9iPppXzJeYR4yYR76MmC8xH80rvxgxYsSIESNGjPxiPppXfjFixIgRI0aMGPnFfDSv/GLEiBEjRowYMfKL+Wj+rZhHzCNn/o3m34p5xDxy5t9o/q2YR8wjZ/6N5pXXnBgxYk7MyRkxYk4eI+ajeeU1J0aMmBNzckaMmJPHiPloXnnNiREj5sScnBEj5uQxYj6aL3nNI0aMvObkMSfmFfPRfMlrHjFi5DUnjzkxr5iP5kte84gRI685ecyJecV8NK+ckTPyZU6MnBFzcuaVMx/NK2fkjHyZEyNnxJyceeXMR/PKGTkjX+bEyBkxJ2deOfPRfMljxIiR18hrTs6cmBPz35oveYwYMfIaec3JmRNzYv5b8yWPESNGXiOvOTlzYk7Mf2u+xLxyRs48Yn7KGTnzT82XmFfOyJlHzE85I2f+qfkS88oZOfOI+Sln5Mw/NT/lzCNnToyYn/LT/FPzU848cubEiPkpP80/NT/lzCNnToyYn/LT/FPzJUbOiDkxv8uZEyNf5qP5EiNnxJyY3+XMiZEv89F8iZEzYk7M73LmxMiX+Wi+5IyYR86IOTEnRswjRl7z0XzJGTGPnBFzYk6MmEeMvOaj+ZIzYh45I+bEnBgxjxh5zUfzU8zJGTFiTs6IkTMnj3nEfDQ/xZycESPm5IwYOXPymEfMR/NTzMkZMWJOzoiRMyePecR8NF/yZV45c3JGHnNiTs780HzJl3nlzMkZecyJOTnzQ/MlX+aVMydn5DEn5uTMD80r5sScnBHziBHzyGNOjDzmo3nFnJiTM2IeMWIeecyJkcd8NK+YE3NyRswjRswjjzkx8piP5qe85hc5I0bMI0aMmB+an/KaX+SMGDGPGDFifmh+ymt+kTNixDxixIj5oXnly8hr5IyckTPyZcSI+Whe+TLyGjkjZ+SMfBkxYj6aV76MvEbOyBk5I19GjJiP5v/LGfndiHnEyGM+mv8vZ+R3I+YRI4/5aP6/nJHfjZhHjDzmo3nlF/PIGTGPGDkjRh7zQ/PKL+aRM2IeMXJGjDzmh+aVX8wjZ8Q8YuSMGHnMD80r5kvMiRHzJa955MyJ+WheMV9iToyYL3nNI2dOzEfzivkSc2LEfMlrHjlzYj6aV4w8RszJGXnNyS/mV80rRh4j5uSMvObkF/Or5hUjjxFzckZec/KL+VXzipHHiBEjjzk5I+ZLjBgxH80rRh4jRow85uSMmC8xYsR8NK8YeYwYMfKYkzNivsSIEfPRvGLkMWLEyBl5jXwZOXNiPppXjDxGjBg5I6+RLyNnTsxH84qRx4gRI2fkNfJl5MyJ+WheMV9ixIgR84ucOTEnZz6aV8yXGDFixPwiZ07MyZmP5hXzJUaMGDG/yJkTc3Lmo3nlFyNGzMkZMSdf5n9pXvnFiBFzckbMyZf5X5pXfjFixJycEXPyZf6X5i81f6n5S81fav5S85eav9T8peYvNX+p+Uv/ATx5/x/CGt4SAAAAAElFTkSuQmCC" x="12" y="8" width="100" height="85" />
+      <text x="62" y="102" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#065F46">BRTA DL CHECK</text>
+    </g>
+
+    <!-- Statutory Notice -->
+    <g transform="translate(24, 320)">
+      <rect x="0" y="0" width="720" height="38" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1" />
+      <text x="12" y="16" font-family="'Segoe UI', Nirmala UI, sans-serif" font-size="10.5" font-weight="600" fill="#92400E">এই কার্ডটি গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের সম্পত্তি। পাওয়া গেলে নিকটস্থ থানা বা বিআরটিএ অফিসে জমা দিন।</text>
+      <text x="12" y="30" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="600" fill="#92400E">This card is the property of the People's Republic of Bangladesh. If found, please return to any Police Station or nearest BRTA office.</text>
+    </g>
+
+    <!-- Machine Readable Zone (MRZ) -->
+    <g transform="translate(24, 372)">
+      <rect x="0" y="0" width="720" height="66" rx="6" fill="#111827" />
+      <text x="20" y="22" font-family="'Courier New', Courier, monospace" font-size="14.5" font-weight="700" fill="#F3F4F6" letter-spacing="2">IDBGD0112233M8<<<<<<<<<<<<<<<<</text>
+      <text x="20" y="42" font-family="'Courier New', Courier, monospace" font-size="14.5" font-weight="700" fill="#F3F4F6" letter-spacing="2">8905112M2911118BGD<<<<<<<<<<<5</text>
+      <text x="20" y="60" font-family="'Courier New', Courier, monospace" font-size="14.5" font-weight="700" fill="#F3F4F6" letter-spacing="2">ALI<<SYED<FARHAN<<<<<<<<<<<<<<</text>
+    </g>
+  </g>
+</svg>

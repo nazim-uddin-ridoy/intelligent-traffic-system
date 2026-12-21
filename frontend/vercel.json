@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/static/(.*)", "destination": "/$1" },
+    { "source": "/dashboard", "destination": "/index.html" },
+    { "source": "/citizen", "destination": "/index.html" },
+    { "source": "/customer", "destination": "/index.html" },
+    { "source": "/backend", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" }
+  ]
+}
