@@ -9,7 +9,7 @@
  *   for example: "https://bd-traffic-api.azurewebsites.net"
  */
 (function () {
-  const AZURE_BACKEND_URL = ""; // <-- Set your Azure URL here when deploying to Vercel
+  const AZURE_BACKEND_URL = "https://13-235-117-47.sslip.io"; // <-- Live EC2 HTTPS Backend URL
 
   const isSameOriginDev =
     window.location.hostname === "localhost" ||
